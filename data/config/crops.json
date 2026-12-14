@@ -1,0 +1,190 @@
+{
+  "crops": [
+    {
+      "ID": "lingdao",
+      "NAME": "灵稻",
+      "GROW_FULL_SEC": 45.0,
+      "STAGE_THRESHOLDS": [
+        0.0,
+        0.3,
+        0.6,
+        1.0
+      ],
+      "STAGE_NAMES": [
+        "芽",
+        "苗",
+        "抽穗",
+        "成熟"
+      ],
+      "STAGE_SCALES": [
+        0.2,
+        0.45,
+        0.75,
+        1.0
+      ],
+      "STAGE_COLORS": [
+        [
+          0.55,
+          0.76,
+          0.31,
+          1.0
+        ],
+        [
+          0.3,
+          0.69,
+          0.31,
+          1.0
+        ],
+        [
+          0.65,
+          0.73,
+          0.26,
+          1.0
+        ],
+        [
+          0.95,
+          0.78,
+          0.33,
+          1.0
+        ]
+      ],
+      "MATURE_EMISSION": [
+        0.95,
+        0.78,
+        0.33,
+        1.0
+      ],
+      "MATURE_EMISSION_ENERGY": 0.15,
+      "HARVEST_YIELD": 1,
+      "HOUR_BASE_MUL": 0.85,
+      "HOUR_BASE_NAME": "平",
+      "HOUR_BONUS": [
+        {
+          "FROM": 5.0,
+          "TO": 8.0,
+          "MUL": 1.6,
+          "NAME": "晨"
+        },
+        {
+          "FROM": 11.0,
+          "TO": 14.0,
+          "MUL": 1.0,
+          "NAME": "午"
+        },
+        {
+          "FROM": 17.0,
+          "TO": 20.0,
+          "MUL": 0.7,
+          "NAME": "昏"
+        },
+        {
+          "FROM": 23.0,
+          "TO": 24.0,
+          "MUL": 0.5,
+          "NAME": "夜"
+        },
+        {
+          "FROM": 0.0,
+          "TO": 5.0,
+          "MUL": 0.5,
+          "NAME": "夜"
+        }
+      ],
+      "SEED": "lingdao_seed",
+      "PRODUCT": "rice"
+    },
+    {
+      "ID": "chixiaohua",
+      "NAME": "赤霄花",
+      "GROW_FULL_SEC": 30.0,
+      "STAGE_THRESHOLDS": [
+        0.0,
+        0.3,
+        0.6,
+        1.0
+      ],
+      "STAGE_NAMES": [
+        "芽",
+        "茎",
+        "花苞",
+        "绽放"
+      ],
+      "STAGE_SCALES": [
+        0.18,
+        0.4,
+        0.7,
+        0.95
+      ],
+      "STAGE_COLORS": [
+        [
+          0.62,
+          0.3,
+          0.2,
+          1.0
+        ],
+        [
+          0.78,
+          0.38,
+          0.24,
+          1.0
+        ],
+        [
+          0.9,
+          0.55,
+          0.28,
+          1.0
+        ],
+        [
+          0.95,
+          0.78,
+          0.33,
+          1.0
+        ]
+      ],
+      "MATURE_EMISSION": [
+        1.0,
+        0.45,
+        0.2,
+        1.0
+      ],
+      "MATURE_EMISSION_ENERGY": 0.3,
+      "HARVEST_YIELD": 2,
+      "HOUR_BASE_MUL": 0.85,
+      "HOUR_BASE_NAME": "平",
+      "HOUR_BONUS": [
+        {
+          "FROM": 11.0,
+          "TO": 14.0,
+          "MUL": 1.8,
+          "NAME": "午"
+        },
+        {
+          "FROM": 5.0,
+          "TO": 8.0,
+          "MUL": 0.8,
+          "NAME": "晨"
+        },
+        {
+          "FROM": 17.0,
+          "TO": 20.0,
+          "MUL": 1.0,
+          "NAME": "昏"
+        },
+        {
+          "FROM": 23.0,
+          "TO": 24.0,
+          "MUL": 0.5,
+          "NAME": "夜"
+        },
+        {
+          "FROM": 0.0,
+          "TO": 5.0,
+          "MUL": 0.5,
+          "NAME": "夜"
+        }
+      ],
+      "SEED": "chixiaohua_seed",
+      "PRODUCT": "chixiaohua"
+    }
+  ]
+}

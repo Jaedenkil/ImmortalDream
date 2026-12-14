@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://n5qc3kp062r2"
+path="res://.godot/imported/lao_xiu_shi.dialogue-f654ee9ef6e61b65523058b391fdf86b.tres"
+
+[deps]
+
+source_file="res://data/dialogue/lao_xiu_shi.dialogue"
+dest_files=["res://.godot/imported/lao_xiu_shi.dialogue-f654ee9ef6e61b65523058b391fdf86b.tres"]
+
+[params]
+
+defaults=true

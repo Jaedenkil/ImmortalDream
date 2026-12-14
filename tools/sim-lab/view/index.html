@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>象数推演 · 实验台</title>
+<style>
+  :root{--bg:#12100e;--panel:#1b1815;--line:#332c25;--text:#e8e0d2;--dim:#8b8073;
+        --mu:#4e9a6b;--huo:#c4543d;--tu:#b08a4a;--jin:#9aa7b4;--shui:#4a7fa8;--gold:#c9a227}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 "Microsoft YaHei",system-ui,sans-serif}
+  header{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+  header h1{font-size:15px;margin:0;font-weight:600;letter-spacing:.1em}
+  header span{color:var(--dim);font-size:12px}
+  main{display:grid;grid-template-columns:330px 1fr 330px;gap:1px;background:var(--line);min-height:calc(100vh - 52px)}
+  section{background:var(--panel);padding:12px 14px;overflow:auto;max-height:calc(100vh - 52px)}
+  h2{font-size:11px;color:var(--dim);margin:14px 0 6px;font-weight:500;letter-spacing:.12em}
+  h2:first-child{margin-top:0}
+  label.row{display:flex;align-items:center;gap:7px;padding:3px 0;cursor:pointer;font-size:13px}
+  label.row input{accent-color:var(--gold)}
+  select{background:#241f1b;color:var(--text);border:1px solid var(--line);border-radius:4px;padding:2px 4px;font-size:12px}
+  .pill{display:inline-block;padding:1px 8px;border-radius:10px;border:1px solid var(--line);margin:0 5px 5px 0;cursor:pointer;font-size:12px;color:var(--dim);user-select:none}
+  .pill.on{background:#3a2f1a;border-color:var(--gold);color:#e8d9a8}
+  .card{border:1px solid var(--line);border-radius:6px;padding:11px;margin-bottom:10px;background:#17140f}
+  .name{font-size:17px;letter-spacing:.05em}
+  .tag{font-size:11px;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:2px}
+  .t-成器,.t-成菜{background:#1f3a29;color:#7fce9d}
+  .t-变异{background:#3a2f1a;color:#e0bb63}
+  .t-炸炉,.t-难吃,.t-力有不逮{background:#3a1f1f;color:#d98b8b}
+  .bars{display:grid;grid-template-columns:56px 1fr 42px;gap:3px 8px;align-items:center;font-size:12px}
+  .bar{height:8px;border-radius:2px;background:#2a241e;overflow:hidden}
+  .bar i{display:block;height:100%}
+  .step{border-left:2px solid var(--line);padding:2px 0 8px 10px;margin-left:3px;font-size:12px}
+  .step b{color:var(--gold);font-weight:500}
+  .pair{display:inline-block;margin:2px 5px 0 0;padding:0 5px;border-radius:3px;background:#241f1b;color:var(--dim);font-size:11px}
+  .pair.ke{color:#d98b8b}
+  .grid55{display:flex;flex-direction:column;gap:2px}
+  .grid55 .lrow{display:flex;gap:2px;align-items:center}
+  .grid55 .cell{width:11px;height:11px;border-radius:2px;background:#241f1b}
+  .grid55 .lbl{width:26px;color:var(--dim);font-size:10px;text-align:right;padding-right:4px}
+  .muted{color:var(--dim);font-size:12px}
+  .kv{display:flex;justify-content:space-between;font-size:12px;padding:1px 0;border-bottom:1px dashed #241f1b}
+  .warn{color:#e0bb63}.bad{color:#d98b8b}.good{color:#7fce9d}
+  button{background:#2a231a;color:#e8d9a8;border:1px solid #4a3d28;border-radius:4px;padding:5px 11px;cursor:pointer;font-size:12px}
+  button:hover{background:#3a2f1a}
+</style>
+</head>
+<body>
+<header>
+  <h1>象数推演 · 实验台</h1>
+  <span id="sub">锻造 · 炼丹 · 烹饪</span>
+</header>
+<main>
+  <section>
+    <h2>一、做什么</h2>
+    <div id="systems"></div>
+    <div id="craftUI">
+      <h2>二、用什么料</h2>
+      <div id="mats"></div>
+      <h2>三、用什么法</h2>
+      <div id="methods"></div>
+      <div id="advUI" style="display:none">
+        <h2>四、用什么火</h2>
+        <div id="fires"></div>
+        <h2>五、在什么地方</h2>
+        <div id="pos"></div>
+      </div>
+      <div style="margin-top:10px"><span class="pill" id="advToggle">⚙ 高级选项</span></div>
+    </div>
+    <div id="talUI" style="display:none">
+      <h2>二、符纸（容量即复杂度）</h2>
+      <div id="papers"></div>
+      <h2>三、主字 · 36 天罡（选一个字）</h2>
+      <div id="maingrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px"></div>
+      <div id="maingrid2" style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:4px"></div>
+      <h2>四、地煞（可选，剩余容量才写得起）</h2>
+      <div id="subgrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px"></div>
+      <h2>五、朱砂（改五行）</h2>
+      <div id="inks"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>结果</h2>
+    <div id="result" class="muted">左边选料</div>
+  </section>
+
+  <section>
+    <h2>五 行 / 五 味</h2>
+    <div id="bars" class="muted">—</div>
+    <h2>5 5 槽</h2>
+    <div id="slots" class="grid55"></div>
+    <h2>操 作</h2>
+    <button id="reroll">再推一次（同一配方）</button>
+    <div id="meta" style="margin-top:8px"></div>
+  </section>
+</main>
+
+<script type="module">
+import { MATERIALS, ALL_MATERIAL_IDS, LAYER_NAMES, LAYER_WIDTH } from '../core/materials.js';
+import { makeEntity } from '../core/refine.js';
+import { craft, cook, CRAFT, FIRES, SEASONING, WUWEI, ZHI_BY_WEI } from '../core/craft.js';
+import { POSITIONS, WUXING } from '../core/rules.js';
+import { MAIN_GLYPHS, SUB_GLYPHS, PAPERS, INKS, inscribe, blessTalisman, OPEN_TIERS } from '../core/talisman.js';
+
+const $ = (id) => document.getElementById(id);
+const COLOR = ['--mu', '--huo', '--tu', '--jin', '--shui'];
+const KIND_FIT = { forge: ['mineral', 'exotic'], alchemy: ['herb', 'mineral', 'exotic'], cook: ['food'] };
+
+const S = {
+  system: 'forge',
+  method: 'duanda',
+  fire: 'sanmei',
+  pos: 6,
+  sel: new Set(),
+  grade: {},
+  age: {},
+  season: [],
+  last: null,
+  adv: false,
+  tal: { paper: 'huang', ink: 'mo', main: null, mods: [] },
+};
+
+const kindOf = (id) => MATERIALS[id].kind || 'mineral';
+const matsOf = (sys) => ALL_MATERIAL_IDS.filter((id) => KIND_FIT[sys].includes(kindOf(id)));
+
+function resetSel() {
+  const ms = matsOf(S.system);
+  S.sel = new Set(ms.slice(0, Math.min(2, ms.length)));
+  S.method = Object.keys(CRAFT[S.system].methods)[0];
+  S.season = [];
+  for (const id of ALL_MATERIAL_IDS) { if (!S.grade[id]) S.grade[id] = 'fan'; if (S.age[id] === undefined) S.age[id] = 0; }
+}
+
+// ── 左栏 ──
+function drawSystems() {
+  const list = [...Object.values(CRAFT).map((s) => ({ id: s.id, name: s.name })), { id: 'talisman', name: '符箓' }];
+  $('systems').innerHTML = list.map((s) =>
+    `<span class="pill ${s.id === S.system ? 'on' : ''}" data-sys="${s.id}">${s.name}</span>`).join('');
+  $('craftUI').style.display = S.system === 'talisman' ? 'none' : '';
+  $('talUI').style.display = S.system === 'talisman' ? '' : 'none';
+  const adv = $('advUI');
+  if (adv) adv.style.display = S.adv ? '' : 'none';
+  const tg = $('advToggle');
+  if (tg) tg.classList.toggle('on', S.adv);
+}
+
+function drawTal() {
+  const T = S.tal;
+  $('papers').innerHTML = PAPERS.map((p) =>
+    `<span class="pill ${p.id === T.paper ? 'on' : ''}" data-paper="${p.id}" title="容量 ${p.cap}">${p.name}${p.cap}</span>`).join('');
+  const mains = Object.values(MAIN_GLYPHS);
+  const grid = (arr) => arr.map((g) =>
+    `<span class="pill ${T.main === g.id ? 'on' : ''}" data-main="${g.id}" title="${g.name}｜${g.text}" style="margin:0;text-align:center;padding:6px 0;font-size:16px">${g.char}</span>`).join('');
+  $('maingrid').innerHTML = grid(mains.slice(0, 18));
+  $('maingrid2').innerHTML = grid(mains.slice(18));
+  const cap = PAPERS.find((p) => p.id === T.paper).cap;
+  const used = T.main ? 1 : 0;
+  const canSub = used + T.mods.length < cap;
+  $('subgrid').innerHTML = Object.values(SUB_GLYPHS).slice(0, 12).map((g) =>
+    `<span class="pill ${T.mods.includes(g.id) ? 'on' : ''}" data-sub="${g.id}" style="margin:0;text-align:center;padding:4px 0;font-size:11px;${canSub || T.mods.includes(g.id) ? '' : 'opacity:.35'}">${g.char}</span>`).join('')
+    + `<div class="muted" style="grid-column:1/-1;font-size:11px;margin-top:2px">已用 ${used + T.mods.length} / ${cap} 字${used + T.mods.length === cap ? '（写满即清楚）' : ''}</div>`;
+  $('inks').innerHTML = INKS.map((i) =>
+    `<span class="pill ${i.id === T.ink ? 'on' : ''}" data-ink="${i.id}" title="${WUXING[i.wuxing]}">${i.name}</span>`).join('');
+}
+
+const SYSTEMS_LIST = [...Object.values(CRAFT).map((s) => s.id), 'talisman'];
+function drawMats() {
+  $('mats').innerHTML = matsOf(S.system).map((id) => {
+    const m = MATERIALS[id];
+    const ageSel = S.system === 'cook'
+      ? `<select data-age="${id}">${['新鲜', '过旬', '陈', '腐'].map((n, i) => `<option value="${i}" ${S.age[id] === i ? 'selected' : ''}>${n}</option>`).join('')}</select>`
+      : '';
+    return `<label class="row">
+      <input type="checkbox" data-mat="${id}" ${S.sel.has(id) ? 'checked' : ''}>
+      <span style="width:52px">${m.name}</span>
+      <span class="muted" style="flex:1;font-size:11px">${m.wuxing.map((x, i) => x > 0 ? WUXING[i] + x.toFixed(2) : '').filter(Boolean).join(' ')}</span>
+      <select data-grade="${id}">${['fan', 'jing', 'yi'].map((g) => `<option value="${g}" ${S.grade[id] === g ? 'selected' : ''}>${g === 'fan' ? '凡' : g === 'jing' ? '精' : '异'}</option>`).join('')}</select>
+      ${ageSel}
+    </label>`;
+  }).join('') || '<span class="muted">无可用之料</span>';
+}
+function drawMethods() {
+  const ms = CRAFT[S.system].methods;
+  $('methods').innerHTML = Object.values(ms).map((m) =>
+    `<span class="pill ${m.id === S.method ? 'on' : ''}" data-method="${m.id}" title="需 ${m.fireTier} 阶火">${m.name}</span>`).join('');
+}
+function drawFires() {
+  $('fires').innerHTML = Object.values(FIRES).map((f) =>
+    `<span class="pill ${f.id === S.fire ? 'on' : ''}" data-fire="${f.id}" title="${f.tier}阶 ${f.nature}">${f.name}</span>`).join('');
+}
+function drawPos() {
+  $('pos').innerHTML = POSITIONS.map((p) =>
+    `<span class="pill ${p.gong === S.pos ? 'on' : ''}" data-pos="${p.gong}">${p.name}</span>`).join('');
+}
+function redrawAll() { drawSystems(); if (S.system === 'talisman') drawTal(); else { drawMats(); drawMethods(); drawFires(); drawPos(); } render(); }
+
+// ── 事件 ──
+document.addEventListener('change', (e) => {
+  const cb = e.target.closest('input[data-mat]');
+  if (cb) {
+    if (cb.checked) { if (S.sel.size >= 5) { cb.checked = false; return; } S.sel.add(cb.dataset.mat); }
+    else S.sel.delete(cb.dataset.mat);
+    render(); return;
+  }
+  const gs = e.target.closest('select[data-grade]');
+  if (gs) { S.grade[gs.dataset.grade] = gs.value; render(); return; }
+  const as = e.target.closest('select[data-age]');
+  if (as) { S.age[as.dataset.age] = Number(as.value); render(); return; }
+});
+document.addEventListener('click', (e) => {
+  if (e.target.id === 'advToggle') { S.adv = !S.adv; drawSystems(); drawSeason(); return; }
+  const sys = e.target.closest('[data-sys]');
+  if (sys) { S.system = sys.dataset.sys; if (S.system !== 'talisman') resetSel(); redrawAll(); return; }
+  const pa = e.target.closest('[data-paper]');
+  if (pa) { S.tal.paper = pa.dataset.paper; const cap = PAPERS.find(p=>p.id===S.tal.paper).cap; S.tal.mods = S.tal.mods.slice(0, Math.max(0, cap-1)); drawTal(); render(); return; }
+  const ma = e.target.closest('[data-main]');
+  if (ma) { S.tal.main = ma.dataset.main; drawTal(); render(); return; }
+  const su = e.target.closest('[data-sub]');
+  if (su) { const id = su.dataset.sub; const i = S.tal.mods.indexOf(id); if (i>=0) S.tal.mods.splice(i,1); else { const cap = PAPERS.find(p=>p.id===S.tal.paper).cap; if ((S.tal.main?1:0) + S.tal.mods.length < cap) S.tal.mods.push(id); } drawTal(); render(); return; }
+  const ik = e.target.closest('[data-ink]');
+  if (ik) { S.tal.ink = ik.dataset.ink; drawTal(); render(); return; }
+  const md = e.target.closest('[data-method]');
+  if (md) { S.method = md.dataset.method; drawMethods(); render(); return; }
+  const fr = e.target.closest('[data-fire]');
+  if (fr) { S.fire = fr.dataset.fire; drawFires(); render(); return; }
+  const po = e.target.closest('[data-pos]');
+  if (po) { S.pos = Number(po.dataset.pos); drawPos(); render(); return; }
+  const se = e.target.closest('[data-season]');
+  if (se) {
+    const id = se.dataset.season;
+    const i = S.season.indexOf(id);
+    if (i >= 0) S.season.splice(i, 1);
+    else { if (S.season.length >= 2) S.season.shift(); S.season.push(id); }
+    drawSeason(); render(); return;
+  }
+});
+$('reroll').onclick = () => render();
+
+// 调味料只在烹饪出现
+function drawSeason() {
+  let box = $('seasonBox');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'seasonBox';
+    $('pos').after(box);
+  }
+  if (S.system !== 'cook' || !S.adv) { box.innerHTML = ''; return; }
+  box.innerHTML = `<h2>六、调味（最多两味）</h2>` +
+    Object.values(SEASONING).map((s) =>
+      `<span class="pill ${S.season.includes(s.id) ? 'on' : ''}" data-season="${s.id}">${s.name}</span>`).join('');
+}
+
+// ── 渲染 ──
+function render() {
+  drawSeason();
+  if (S.system === 'talisman') return renderTal();
+  const box = $('result');
+  if (S.sel.size === 0) { box.innerHTML = '<span class="muted">至少选一味料</span>'; return; }
+
+  const ids = [...S.sel];
+  const parts = ids.map((id) => makeEntity(id, S.grade[id]));
+  const rng = Math.random;
+
+  let r;
+  try {
+    r = craft(parts, {
+      system: S.system, method: S.method, fire: S.fire, pos: S.pos,
+      ages: ids.map((id) => S.age[id] || 0),
+      season: S.season,
+    }, rng);
+  } catch (err) {
+    box.innerHTML = `<span class="bad">${err.message}</span>`;
+    return;
+  }
+
+  $('sub').textContent = `${CRAFT[S.system].name} · ${r.craftMethod || r.method} · ${r.fire} · ${POSITIONS[S.pos - 1].name}`;
+  if (S.system === 'cook') renderCook(r, parts); else renderCraft(r);
+}
+
+function renderCook(r, parts) {
+  $('result').innerHTML = `
+    <div class="card">
+      <div class="name">${r.name}<span class="tag t-${r.outcome}">${r.grade}</span></div>
+      <div class="muted" style="margin-top:6px">${r.method} · ${r.fire}　主味 ${r.flavorMain}　动「${r.emoMain}」</div>
+      <div class="kv"><span>和度</span><b>${r.harmony}</b></div>
+      <div class="kv"><span>耐煮匹配</span><b>${r.tenderMatch}</b></div>
+      <div class="kv"><span>新鲜</span><b>${r.fresh}</b></div>
+      <div class="kv"><span>本分概率</span><b>${(r.pNorm * 100).toFixed(2)}%</b></div>
+      ${r.note ? `<div class="${r.miracle ? 'good' : r.flop ? 'bad' : 'warn'}" style="margin-top:6px">${r.note}</div>` : ''}
+      ${r.miracle ? '<div class="good" style="margin-top:4px">★ 千万分之一</div>' : ''}
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px">七情（食客会怎样）</h2>
+      ${Object.entries(r.emotion).map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}
+      <div class="muted" style="margin-top:6px">五味入五脏，五脏藏五志：酸怒 苦喜 甘思 辛悲 咸恐</div>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px">材料</h2>
+      ${parts.map((p, i) => `<div class="kv"><span>${p.name}</span><span class="muted">${['新鲜','过旬','陈','腐'][r.ages[i]]}　元${p.yuan.toFixed(2)}</span></div>`).join('')}
+    </div>`;
+
+  $('bars').innerHTML = `<div class="bars">${WUWEI.map((w, i) => {
+    const v = r.wuwei[i];
+    return `<span>${w}</span><span class="bar"><i style="width:${Math.min(100, v * 100)}%;background:var(${COLOR[i]})"></i></span><span class="muted">${v.toFixed(2)}</span>`;
+  }).join('')}</div>`;
+  $('slots').innerHTML = '<span class="muted">烹饪产物没有器形，故不出 55 槽</span>';
+  $('meta').innerHTML = `<div class="muted">调味：${r.season.join('、') || '无'}</div>`;
+}
+
+function renderCraft(r) {
+  const tone = r.outcome === '炸炉' || r.outcome === '力有不逮' ? 'bad' : r.outcome === '变异' ? 'warn' : 'good';
+  $('result').innerHTML = `
+    <div class="card">
+      <div class="name">${r.name}<span class="tag t-${r.outcome}">${r.outcome}${r.tier ? ' · ' + r.tier + '阶' : ''}</span></div>
+      <div class="muted" style="margin-top:6px">${CRAFT[S.system].name} · ${r.craftMethod} · ${r.fire} · ${POSITIONS[S.pos - 1].name}</div>
+      ${r.note ? `<div class="bad" style="margin-top:6px">${r.note}</div>` : ''}
+      <div class="kv"><span>冲突</span><b>${r.conflict}</b></div>
+      <div class="kv"><span>元气</span><b>${r.yuan}</b></div>
+      <div class="kv"><span>四象</span><b>${r.four || '—'}</b></div>
+      <div class="kv"><span>八卦</span><b>${r.baguaMain || '—'}</b></div>
+      <div class="kv"><span>天干</span><b>${r.gan || '—'}</b></div>
+      <div class="kv"><span>火与料</span><b>${r.fireClash || '—'}</b></div>
+      <div class="muted" style="margin-top:6px">${CRAFT[S.system].goal}：得 ${r.gain}，失 ${r.lose}</div>
+      ${r.fortune ? `<div class="good" style="margin-top:6px;font-size:15px">★ ${r.fortune.join(' · ')}</div>` : ''}
+      ${r.fortuneYin ? `<div class="warn" style="margin-top:4px">${r.fortuneYin.map((y) => `〔${y.tag}〕${y.mech}`).join('　')}</div>` : ''}
+      ${r.yang !== undefined && r.yang > 0 ? `<div class="muted" style="margin-top:4px">阳 ${r.yang}　阴 ${r.yin}　阴阳比 1 : ${(r.yin / Math.max(0.001, r.yang)).toFixed(2)}</div>` : ''}
+      ${r.durability !== undefined && r.yang > 0 ? `<div class="muted" style="margin-top:4px">耐久 ${r.durability}　修复费 ×${r.repair}　${r.repairable ? '可修' : '<span class="bad">不可修</span>'}${r.ownerLuck ? `　主人气运 ${r.ownerLuck}` : ''}${r.bound ? '　已认主不可易主' : ''}${r.broken ? '　<span class="bad">已报废</span>' : ''}</div>` : ''}
+      ${r.fortuneRates ? `<div class="muted" style="margin-top:6px">本炉加档率：战火 ${(r.fortuneRates.war*100).toFixed(1)}%　泰坦 ${(r.fortuneRates.titan*100).toFixed(2)}%　异象 ${(r.fortuneRates.sign*100).toFixed(1)}%　天工 0.05%</div>` : ''}
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px">词 缀（打得好 / 运气好而得的品质标签）</h2>
+      ${r.prefixes ? `<div class="good" style="font-size:15px">★ ${r.prefixes.join(' · ')}</div>` : '<span class="muted">无 —— 这件东西只是按规矩打出来的</span>'}
+      <h2 style="margin:10px 0 8px">特 效（这件东西能干什么）</h2>
+      ${r.affixes.length ? r.affixes.map((a) => `<div style="font-size:13px;margin:3px 0"><b style="color:${a.pure ? '#7fce9d' : 'var(--gold)'}">${a.name}${a.pure ? '〔本命〕' : ''}${a.signature ? '★' : ''}${a.power && a.power < 1 ? ` <span class="muted">×${a.power}</span>` : ''}</b>　<span class="muted">${a.mech}</span></div>`).join('') : '<span class="muted">无</span>'}
+      <h2 style="margin:10px 0 8px">宿 性（材料与火固有）</h2>
+      ${r.suxing.length ? r.suxing.map((a) => `<div style="font-size:13px;margin:3px 0"><b style="color:#7fce9d">${a.name}</b> <span class="muted" style="font-size:11px">〔${a.from}〕</span>　<span class="muted">${a.mech}</span></div>`).join('') : '<span class="muted">无</span>'}
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px">推演链</h2>
+      ${(r.steps || []).map((s) => s.step === 0
+        ? `<div class="step"><b>[0] 起手</b> ${s.mat}(${s.grade})</div>`
+        : `<div class="step"><b>[${s.step}] 合入</b> ${s.mat}(${s.grade})　生 ${s.sheng}　克 ${s.ke}　气质冲 ${s.clash}<br>${s.pairs.slice(0, 4).map((p) => `<span class="pair ${p.label.includes('克') ? 'ke' : ''}">${p.label} ${p.value}</span>`).join('') || '<span class="muted">无显著关系</span>'}</div>`).join('')}
+    </div>`;
+
+  const wx = r.wuxing || [0, 0, 0, 0, 0];
+  $('bars').innerHTML = `<div class="bars">${WUXING.map((w, i) => {
+    const v = wx[i];
+    return `<span>${w}</span><span class="bar"><i style="width:${Math.min(100, v * 100)}%;background:var(${COLOR[i]})"></i></span><span class="muted">${v.toFixed(2)}</span>`;
+  }).join('')}</div>`;
+  paintSlots(r.slots);
+  $('meta').innerHTML = `<div class="muted">料：${(r.parts || []).map((p) => p.name).join(' + ')}</div>`;
+}
+
+function renderTal() {
+  const T = S.tal;
+  const box = $('result');
+  if (!T.main) { box.innerHTML = '<span class="muted">左边挑一个字，符就成了</span>'; $('bars').innerHTML = '—'; $('slots').innerHTML = '—'; return; }
+  const r = blessTalisman(inscribe({ paper: T.paper, ink: T.ink, main: T.main, mods: T.mods }, Math.random), Math.random);
+  const ok = r.outcome === '灵符';
+  $('sub').textContent = `符箓 · ${r.paper} · ${r.ink} · ${r.main}${r.mods.length ? '+' + r.mods.join('') : ''}`;
+  box.innerHTML = `
+    <div class="card">
+      <div class="name">${r.name || r.main + '符'}<span class="tag t-${ok ? '成器' : '炸炉'}">${r.outcome}</span></div>
+      <div class="muted" style="margin-top:6px">${r.paper}（容${r.cap}）· 用${r.cost}字 · ${r.ink}${r.verso || ''}</div>
+      ${r.prefixes ? `<div class="good" style="margin-top:6px;font-size:15px">★ 词缀 ${r.prefixes.join(' · ')}</div>` : ''}
+      <div class="kv"><span>力度</span><b>${r.power}</b></div>
+      <div class="kv"><span>灵验</span><b>${(r.gauge * 100).toFixed(0)}%</b></div>
+      <div class="kv"><span>持效</span><b>${r.dur} 息</b></div>
+      ${r.reason ? `<div class="${ok ? 'muted' : 'bad'}" style="margin-top:8px">${r.reason}</div>` : `<div class="muted" style="margin-top:8px">${r.text || ''}</div>`}
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px">怎么读这张符</h2>
+      <div class="muted">主字是动词（做什么），地煞是状语（借什么气、落在哪个时辰）。</div>
+      <div class="muted" style="margin-top:6px">写满容量就清楚，留白会含糊 —— 黄纸写一字最稳，玉简只写一字反而容易哑。</div>
+    </div>`;
+  $('bars').innerHTML = `<div class="muted">符不出五行剖面 —— 它是话，不是物。</div>`;
+  $('slots').innerHTML = '<span class="muted">—</span>';
+  $('meta').innerHTML = `<div class="muted">符纸 ${r.paper} · 用字 ${r.cost}/${r.cap}</div>`;
+}
+
+const OFFSET = [0, 0, 1, 3, 6, 10, 15, 21, 28, 36, 45];
+function paintSlots(slots) {
+  if (!slots) { $('slots').innerHTML = '<span class="muted">—</span>'; return; }
+  $('slots').innerHTML = Array.from({ length: 10 }, (_, k) => {
+    const L = k + 1;
+    return `<div class="lrow"><span class="lbl">${LAYER_NAMES[L]}</span>${Array.from({ length: LAYER_WIDTH[L] }, (_, i) => {
+      const v = slots[OFFSET[L] + i] || 0;
+      const bg = v <= 0.001 ? '#241f1b' : `rgba(201,162,39,${0.15 + Math.min(1, v) * 0.85})`;
+      return `<span class="cell" style="background:${bg}" title="${LAYER_NAMES[L]} #${i} = ${v}"></span>`;
+    }).join('')}</div>`;
+  }).join('');
+}
+
+resetSel();
+redrawAll();
+</script>
+</body>
+</html>

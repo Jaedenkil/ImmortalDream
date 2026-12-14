@@ -1,0 +1,36 @@
+{
+  "world": {
+    "id": "default",
+    "seed": 20261211,
+    "modules": [
+      "terrain",
+      "water",
+      "vegetation",
+      "buildings",
+      "deduce",
+      "inventory",
+      "farm",
+      "dialogue",
+      "quest",
+      "player",
+      "camera",
+      "skin"
+    ],
+    "skin": "tai_jie"
+  },
+  "modules": {
+    "player": {
+      "walk_speed": 4.2,
+      "run_speed": 7.5
+    },
+    "vegetation": {
+      "count": 6000
+    },
+    "terrain": {
+      "seed": 20261210
+    },
+    "farm": {
+      "default_crop": "lingdao"
+    }
+  }
+}

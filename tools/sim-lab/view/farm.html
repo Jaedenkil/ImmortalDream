@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>耕种玩法 · 哲学引擎验证台</title>
+<style>
+  :root{--bg:#12141a;--fg:#d8dbe6;--dim:#79808f;--line:#252a35;--acc:#c8a45c;--ok:#5fa87a;--bad:#c8584f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 "Microsoft YaHei",system-ui,sans-serif}
+  header{padding:16px 20px;border-bottom:1px solid var(--line)}
+  h1{margin:0;font-size:18px;font-weight:600;letter-spacing:.5px}
+  h1 small{color:var(--dim);font-weight:400;font-size:12px;margin-left:10px}
+  .wrap{display:grid;grid-template-columns:300px 1fr;gap:0;min-height:calc(100vh - 62px)}
+  aside{border-right:1px solid var(--line);padding:14px}
+  main{padding:14px 18px;overflow:auto}
+  h2{font-size:12px;color:var(--acc);letter-spacing:1px;margin:16px 0 8px;font-weight:600}
+  h2:first-child{margin-top:0}
+  .pill{display:inline-block;padding:5px 10px;margin:0 6px 6px 0;border:1px solid var(--line);
+        border-radius:14px;cursor:pointer;font-size:12px;color:var(--dim);user-select:none}
+  .pill.on{background:var(--acc);color:#1a1508;border-color:var(--acc);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:500}
+  td:first-child,th:first-child{text-align:left}
+  canvas{width:100%;height:240px;display:block;background:#0d0f14;border:1px solid var(--line);border-radius:6px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{border:1px solid var(--line);border-radius:8px;padding:12px}
+  .ok{color:var(--ok)}.bad{color:var(--bad)}.dim{color:var(--dim)}
+  .big{font-size:22px;font-weight:600;color:var(--acc)}
+</style>
+</head>
+<body>
+<header><h1>耕种玩法 · 哲学引擎验证台<small>元=体量兼血条 / 容量由结构算 / 相生=纠偏+增殖 / 既济=磨合到顶</small></h1></header>
+<div class="wrap">
+  <aside>
+    <h2>结构（本命五行）</h2>
+    <div id="structs"></div>
+    <h2>作物</h2>
+    <div id="crops"></div>
+    <h2>当前结构</h2>
+    <div class="card">
+      <div class="dim" style="font-size:12px">容量倍率</div><div class="big" id="capMul">—</div>
+      <div class="dim" style="font-size:12px;margin-top:6px">初始容错</div><div id="tol0">—</div>
+      <div class="dim" style="font-size:12px;margin-top:6px">既济后容错</div><div id="tol1">—</div>
+    </div>
+  </aside>
+  <main>
+    <h2>结构对照</h2>
+    <table id="tbl"></table>
+    <div class="row" style="margin-top:14px">
+      <div>
+        <h2>60 天成长曲线</h2>
+        <canvas id="cv"></canvas>
+      </div>
+      <div>
+        <h2>1000 次抽样（60 天）</h2>
+        <table id="samp"></table>
+      </div>
+    </div>
+    <h2>一年 120 天农事（4 季 × 30 天 / 24 节气 × 5 天）</h2>
+    <table id="year"></table>
+    <h2>自生自检 · 负反馈环</h2>
+    <div id="checks"></div>
+  </main>
+</div>
+<script type="module">
+import { CONF, STRUCTS, capacityOf, conflictOf, toleranceOf, structureOf } from '../core/philosophy.js';
+import { CROPS, sampleCrop, yearPlan, growthCurve } from '../core/farm.js';
+
+let curStruct = '五行俱全';
+let curCrop = 'lingyacai';
+
+const $ = (id) => document.getElementById(id);
+const pct = (x) => (x * 100).toFixed(1) + '%';
+const num = (x, d = 2) => Number(x).toFixed(d);
+
+function drawStructs() {
+  $('structs').innerHTML = Object.keys(STRUCTS).map((k) =>
+    `<span class="pill ${k === curStruct ? 'on' : ''}" data-s="${k}">${k}</span>`).join('');
+  $('crops').innerHTML = CROPS.map((c) =>
+    `<span class="pill ${c.id === curCrop ? 'on' : ''}" data-c="${c.id}">${c.name}</span>`).join('');
+}
+
+function drawTable() {
+  const rows = Object.entries(STRUCTS).map(([name, wx]) => {
+    const n = wx.map((v) => v / (wx.reduce((a, b) => a + b, 0) || 1));
+    const st = structureOf(n);
+    return { name, sheng: st.sheng, ke: st.ke, cap: capacityOf(n), mul: capacityOf(n) / CONF.capBase,
+      cf: conflictOf(n), t0: toleranceOf(n, 0), t1: toleranceOf(n, 1) };
+  });
+  $('tbl').innerHTML = `<tr><th>结构</th><th>相生边</th><th>相克边</th><th>容量</th><th>倍率</th><th>冲突量</th><th>初始容错</th><th>既济后容错</th></tr>` +
+    rows.map((r) => `<tr${r.name === curStruct ? ' style="background:#1e222c"' : ''}>
+      <td>${r.name}</td><td>${r.sheng}</td><td>${r.ke}</td>
+      <td>${Math.round(r.cap)}</td><td>×${num(r.mul)}</td><td>${num(r.cf, 3)}</td>
+      <td>${num(r.t0, 3)}</td><td class="ok">${num(r.t1, 3)}</td></tr>`).join('');
+
+  const wx = STRUCTS[curStruct].map((v, _, a) => v / (a.reduce((x, y) => x + y, 0) || 1));
+  $('capMul').textContent = '×' + num(capacityOf(wx) / CONF.capBase);
+  $('tol0').textContent = num(toleranceOf(wx, 0), 3);
+  $('tol1').textContent = num(toleranceOf(wx, 1), 3);
+}
+
+function drawCurve() {
+  const cv = $('cv'); const dpr = devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const g = cv.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, w, h);
+
+  const series = Object.entries(STRUCTS).map(([name, wx]) => {
+    const c = growthCurve(wx, 60, 1);
+    return { name, c, color: name === curStruct ? '#c8a45c' : '#3d4351' };
+  });
+  const maxY = Math.max(...series.map((s) => Math.max(...s.c.map((p) => p.yuan)))) * 1.1;
+  const px = (i) => 30 + (i / 59) * (w - 44);
+  const py = (v) => h - 22 - (v / maxY) * (h - 40);
+
+  g.strokeStyle = '#252a35'; g.lineWidth = 1;
+  for (let k = 0; k <= 4; k++) {
+    const y = py((maxY / 4) * k);
+    g.beginPath(); g.moveTo(30, y); g.lineTo(w - 14, y); g.stroke();
+    g.fillStyle = '#79808f'; g.font = '10px sans-serif';
+    g.fillText(Math.round((maxY / 4) * k), 2, y + 3);
+  }
+  for (const s of series) {
+    g.strokeStyle = s.color; g.lineWidth = s.name === curStruct ? 2.4 : 1.2;
+    g.beginPath();
+    s.c.forEach((p, i) => { const y = p.alive ? py(p.yuan) : py(0); i ? g.lineTo(px(i), y) : g.moveTo(px(i), y); });
+    g.stroke();
+  }
+  g.fillStyle = '#79808f'; g.font = '10px sans-serif';
+  g.fillText('天 →', w - 42, h - 6);
+}
+
+function drawSample() {
+  const rows = Object.entries(STRUCTS).map(([name, wx]) => {
+    const s = sampleCrop({ name, wx, drift: 1, days: 60, seed: 0, price: 0 }, 500);
+    return { name, ...s };
+  });
+  $('samp').innerHTML = `<tr><th>结构</th><th>枯死</th><th>成熟</th><th>既济</th><th>均元</th></tr>` +
+    rows.map((r) => `<tr${r.name === curStruct ? ' style="background:#1e222c"' : ''}>
+      <td>${r.name}</td><td class="${r.deadRate > 0 ? 'bad' : 'dim'}">${pct(r.deadRate)}</td>
+      <td>${pct(r.matureRate)}</td><td>${pct(r.jijiRate)}</td><td>${num(r.avgYuan, 1)}</td></tr>`).join('');
+}
+
+function drawYear() {
+  const rows = CROPS.map((c) => ({ c, p: yearPlan(c) }));
+  $('year').innerHTML = `<tr><th>作物</th><th>天数</th><th>茬数</th><th>收成</th><th>枯死</th><th>种子</th><th>收入</th><th>净利</th><th>期末地力</th></tr>` +
+    rows.map(({ c, p }) => `<tr>
+      <td>${c.name}<span class="dim" style="font-size:11px"> ${c.note}</span></td>
+      <td>${c.days}</td><td>${p.rounds}</td><td>${p.mature}</td>
+      <td class="${p.dead ? 'bad' : 'dim'}">${p.dead}</td><td>${p.spent}</td><td>${p.revenue}</td>
+      <td class="${p.profit >= 0 ? 'ok' : 'bad'}">${p.profit}</td><td>${num(p.fertEnd, 2)}</td></tr>`).join('');
+}
+
+function drawChecks() {
+  const c = [];
+  c.push(['容量随结构增大', capacityOf(STRUCTS.五行俱全) > capacityOf(STRUCTS.单行_木),
+    `${Math.round(capacityOf(STRUCTS.单行_木))} → ${Math.round(capacityOf(STRUCTS.五行俱全))}`]);
+  const ke = structureOf(STRUCTS.五行俱全).ke;
+  c.push(['每多一条相克边容错收窄', toleranceOf(STRUCTS.五行俱全, 0) < toleranceOf(STRUCTS.单行_木, 0),
+    `单行 ${num(toleranceOf(STRUCTS.单行_木, 0), 3)} vs 俱全 ${num(toleranceOf(STRUCTS.五行俱全, 0), 3)}（${ke} 条相克）`]);
+  c.push(['磨合能翻倍容错（既济可达）', toleranceOf(STRUCTS.五行俱全, 1) > toleranceOf(STRUCTS.五行俱全, 0),
+    `${num(toleranceOf(STRUCTS.五行俱全, 0), 3)} → ${num(toleranceOf(STRUCTS.五行俱全, 1), 3)}`]);
+  c.push(['相生结构不产生冲突', conflictOf(STRUCTS.相生_木火) === 0, '木火冲突 0']);
+  const a = sampleCrop({ name: 'a', wx: STRUCTS.五行俱全, drift: 1, days: 60 }, 300);
+  const b = sampleCrop({ name: 'b', wx: STRUCTS.相生_木火, drift: 1, days: 60 }, 300);
+  c.push(['五行俱全被扣元更多', a.avgYuan < b.avgYuan, `均元 ${num(a.avgYuan, 1)} vs ${num(b.avgYuan, 1)}`]);
+
+  $('checks').innerHTML = c.map(([n, ok, d]) =>
+    `<div style="margin:4px 0"><span class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'}</span>
+     <b style="margin-left:6px;font-weight:500">${n}</b>
+     <span class="dim" style="font-size:12px;margin-left:8px">${d}</span></div>`).join('');
+}
+
+function render() { drawStructs(); drawTable(); drawCurve(); drawSample(); drawYear(); drawChecks(); }
+
+document.addEventListener('click', (e) => {
+  const s = e.target.closest('[data-s]'); if (s) { curStruct = s.dataset.s; render(); return; }
+  const c = e.target.closest('[data-c]'); if (c) { curCrop = c.dataset.c; render(); return; }
+});
+
+render();
+addEventListener('resize', () => drawCurve());
+</script>
+</body>
+</html>

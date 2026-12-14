@@ -1,0 +1,59 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="灵枢仙梦"
+run/main_scene="uid://duwqsbek5vnoi"
+config/features=PackedStringArray("4.6", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Config="*res://core/config/config_loader.gd"
+Services="*res://core/registry/service_registry.gd"
+Events="*res://core/event/event_bus.gd"
+Settings="*res://core/settings/settings_store.gd"
+InputRouter="*res://core/input/input_router.gd"
+MCPRuntimeServer="*res://addons/godot_mcp_toolkit/runtime/mcp_runtime_server.gd"
+GlobalParams="*uid://kyq3o056jmhp"
+GameTime="*uid://c683tgjfuxcvs"
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
+DebugDraw="*res://addons/zylann.debug_draw/debug_draw.gd"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gdUnit4/plugin.cfg", "res://addons/godot_mcp_toolkit/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg", "res://addons/AsepriteWizard/plugin.cfg", "res://addons/terrain_3d/plugin.cfg", "res://addons/proton_scatter/plugin.cfg")
+
+[gui]
+
+theme/custom="res://addons/pixel_ui/themes/wood.tres"
+
+[internationalization]
+
+locale/translations_pot_files=PackedStringArray("res://data/dialogue/lao_xiu_shi.dialogue")
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+rendering_device/driver.windows="d3d12"

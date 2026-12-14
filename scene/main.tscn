@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://duwqsbek5vnoi"]
+
+[ext_resource type="Script" uid="uid://c0k7h6a0eutj" path="res://scene/main.gd" id="1_itxqv"]
+[ext_resource type="Script" uid="uid://dujbxfgg3jh6g" path="res://modules/ui/hud.gd" id="2_brvut"]
+[ext_resource type="Script" uid="uid://7deh8gvwsioq" path="res://modules/ui/hud_grid_overlay.gd" id="3_0ha60"]
+[ext_resource type="Script" uid="uid://cp5tmxmaib24x" path="res://modules/ui/hud_time.gd" id="4_4j5ol"]
+[ext_resource type="Script" path="res://modules/ui/menu_controller.gd" id="16_menu"]
+[ext_resource type="Script" path="res://modules/weather/celestial_bodies.gd" id="17_weather"]
+[ext_resource type="Script" path="res://modules/ui/bag_panel.gd" id="18_bag"]
+[ext_resource type="Script" path="res://modules/ui/toast_layer.gd" id="19_toast"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_main"]
+sky_top_color = Color(0.38, 0.55, 0.78, 1)
+sky_horizon_color = Color(0.72, 0.8, 0.88, 1)
+ground_bottom_color = Color(0.25, 0.3, 0.28, 1)
+ground_horizon_color = Color(0.72, 0.8, 0.88, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("SkyMat_main")
+
+[sub_resource type="Environment" id="Env_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+fog_enabled = true
+fog_light_color = Color(0.75, 0.82, 0.9, 1)
+fog_density = 0.008
+
+[node name="Main" type="Node" unique_id=1234418530]
+script = ExtResource("1_itxqv")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=883179783]
+script = ExtResource("2_brvut")
+
+[node name="GridOverlay" type="Control" parent="HUD" unique_id=2032349048]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_0ha60")
+
+[node name="GridToggle" type="CheckButton" parent="HUD" unique_id=190010670]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -140.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 44.0
+text = "网格"
+
+[node name="GridCellSize" type="SpinBox" parent="HUD" unique_id=1179628764]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -140.0
+offset_top = 48.0
+offset_right = -8.0
+offset_bottom = 76.0
+
+[node name="time" type="Label" parent="HUD" unique_id=956600254]
+script = ExtResource("4_4j5ol")
+
+[node name="TimeControlToggle" type="CheckButton" parent="HUD" unique_id=1864094454]
+text = "时间操控"
+
+[node name="HourSlider" type="HSlider" parent="HUD" unique_id=668643396]
+custom_minimum_size = Vector2(160, 16)
+
+[node name="TimeSpeed" type="SpinBox" parent="HUD" unique_id=65903667]
+custom_minimum_size = Vector2(80, 0)
+
+[node name="RiceCount" type="Label" parent="HUD"]
+text = "灵米 ×0"
+
+[node name="CurrencyBar" type="Label" parent="HUD"]
+text = "灵石 ×0"
+
+[node name="HourRate" type="Label" parent="HUD"]
+text = "时令·平 ×1.0"
+
+[node name="QuestTracker" type="PanelContainer" parent="HUD"]
+custom_minimum_size = Vector2(200, 56)
+
+[node name="QuestList" type="VBoxContainer" parent="HUD/QuestTracker"]
+
+[node name="QuestText" type="Label" parent="HUD/QuestTracker/QuestList"]
+custom_minimum_size = Vector2(190, 0)
+autowrap_mode = 3
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_main")
+
+[node name="Toast" type="CanvasLayer" parent="."]
+layer = 8
+script = ExtResource("19_toast")
+
+[node name="Bag" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("18_bag")
+
+[node name="Menu" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("16_menu")
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("17_weather")
+
+[node name="Sun" type="DirectionalLight3D" parent="Weather"]
+shadow_enabled = true
+
+[node name="MoonA" type="DirectionalLight3D" parent="Weather"]
+light_angular_distance = 2.5
+
+[node name="MoonB" type="DirectionalLight3D" parent="Weather"]
+light_angular_distance = 0.8

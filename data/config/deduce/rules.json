@@ -1,0 +1,772 @@
+{
+  "WUXING": [
+    "木",
+    "火",
+    "土",
+    "金",
+    "水"
+  ],
+  "BAGUA": [
+    "乾",
+    "兑",
+    "离",
+    "震",
+    "巽",
+    "坎",
+    "艮",
+    "坤"
+  ],
+  "SIXIANG": [
+    "太阳",
+    "少阴",
+    "少阳",
+    "太阴"
+  ],
+  "LIUQI": [
+    "风",
+    "君火",
+    "湿",
+    "相火",
+    "燥",
+    "寒"
+  ],
+  "QIQING": [
+    "喜",
+    "怒",
+    "忧",
+    "思",
+    "悲",
+    "恐",
+    "惊"
+  ],
+  "STATE_YANG": {
+    "crystal": 0,
+    "solid": 0.15,
+    "powder": 0.45,
+    "liquid": 0.85,
+    "gas": 1
+  },
+  "GONG_BY": [
+    [
+      3,
+      4
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "GAN": [
+    [
+      "甲",
+      "乙"
+    ],
+    [
+      "丙",
+      "丁"
+    ],
+    [
+      "戊",
+      "己"
+    ],
+    [
+      "庚",
+      "辛"
+    ],
+    [
+      "壬",
+      "癸"
+    ]
+  ],
+  "K": [
+    [
+      0,
+      1,
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      -1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      -1
+    ],
+    [
+      -1,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      -1,
+      0,
+      0,
+      0
+    ]
+  ],
+  "GRADES": {
+    "fan": {
+      "id": "fan",
+      "name": "凡",
+      "yuanMul": 1,
+      "purity": 1,
+      "tiltAmt": 0,
+      "chaos": 0
+    },
+    "jing": {
+      "id": "jing",
+      "name": "精",
+      "yuanMul": 1.2,
+      "purity": 1.6,
+      "tiltAmt": 0,
+      "chaos": 0
+    },
+    "yi": {
+      "id": "yi",
+      "name": "异",
+      "yuanMul": 1.05,
+      "purity": 1,
+      "tiltAmt": 0.18,
+      "chaos": 0.22
+    }
+  },
+  "CONFIG": {
+    "blend": 0.5,
+    "shengGain": 0.3,
+    "keSuppress": 0.4,
+    "relationStrength": 1,
+    "pairTraceMin": 0.02,
+    "pairKeep": 5,
+    "pairRatio": 0.5,
+    "qizhiClash": 0.35,
+    "qizhiPure": 0.22,
+    "qizhiWeight": 1,
+    "posWeight": 0.45,
+    "envWeight": 0.55,
+    "luckCap": 0.9999,
+    "pFloor": 0.0001,
+    "uneaseAmp": 0.95,
+    "uneaseSigma": 0.07,
+    "uneaseWeird": 0.06,
+    "mutateThreshold": 0.95,
+    "failThreshold": 1.3
+  },
+  "TIERS": [
+    {
+      "tier": 1,
+      "name": "粗",
+      "min": 0
+    },
+    {
+      "tier": 2,
+      "name": "常",
+      "min": 0.38
+    },
+    {
+      "tier": 3,
+      "name": "良",
+      "min": 0.52
+    },
+    {
+      "tier": 4,
+      "name": "珍",
+      "min": 0.66
+    },
+    {
+      "tier": 5,
+      "name": "绝",
+      "min": 0.78
+    }
+  ],
+  "POSITIONS": [
+    {
+      "gong": 1,
+      "name": "坎一",
+      "element": 4
+    },
+    {
+      "gong": 2,
+      "name": "坤二",
+      "element": 2
+    },
+    {
+      "gong": 3,
+      "name": "震三",
+      "element": 0
+    },
+    {
+      "gong": 4,
+      "name": "巽四",
+      "element": 0
+    },
+    {
+      "gong": 5,
+      "name": "中五",
+      "element": 2
+    },
+    {
+      "gong": 6,
+      "name": "乾六",
+      "element": 3
+    },
+    {
+      "gong": 7,
+      "name": "兑七",
+      "element": 3
+    },
+    {
+      "gong": 8,
+      "name": "艮八",
+      "element": 2
+    },
+    {
+      "gong": 9,
+      "name": "离九",
+      "element": 1
+    }
+  ],
+  "FORM_BY_DOM": {
+    "木": "杖",
+    "火": "印",
+    "土": "鼎",
+    "金": "刃",
+    "水": "珠"
+  },
+  "ENVIRONMENTS": {
+    "feng": {
+      "id": "feng",
+      "name": "风（厥阴风木）",
+      "element": 0,
+      "bias": [
+        0.1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "conflictScale": 1
+    },
+    "junhuo": {
+      "id": "junhuo",
+      "name": "君火（少阴君火）",
+      "element": 1,
+      "bias": [
+        0,
+        0.12,
+        0,
+        0,
+        0
+      ],
+      "conflictScale": 1.1
+    },
+    "shi": {
+      "id": "shi",
+      "name": "湿（太阴湿土）",
+      "element": 2,
+      "bias": [
+        0,
+        0,
+        0.12,
+        0,
+        0
+      ],
+      "conflictScale": 0.95
+    },
+    "xianghuo": {
+      "id": "xianghuo",
+      "name": "相火（少阳相火）",
+      "element": 1,
+      "bias": [
+        0,
+        0.16,
+        0,
+        0,
+        0
+      ],
+      "conflictScale": 1.2
+    },
+    "zao": {
+      "id": "zao",
+      "name": "燥（阳明燥金）",
+      "element": 3,
+      "bias": [
+        0,
+        0,
+        0,
+        0.12,
+        0
+      ],
+      "conflictScale": 1.05
+    },
+    "han": {
+      "id": "han",
+      "name": "寒（太阳寒水）",
+      "element": 4,
+      "bias": [
+        0,
+        0,
+        0,
+        0,
+        0.12
+      ],
+      "conflictScale": 0.9
+    }
+  },
+  "METHODS": {
+    "cui": {
+      "id": "cui",
+      "name": "淬",
+      "desc": "水法：先寒后热，水势更响、火气被压",
+      "order": {
+        "kind": "sort_by_wuxing",
+        "index": 4,
+        "desc": true
+      },
+      "weight": {
+        "rules": [
+          {
+            "hit": [
+              4
+            ],
+            "mul": 1.35
+          },
+          {
+            "hit": [
+              1
+            ],
+            "mul": 0.65
+          }
+        ]
+      }
+    },
+    "duan": {
+      "id": "duan",
+      "name": "锻",
+      "desc": "火法：先热后寒，火势更响、水气被压",
+      "order": {
+        "kind": "sort_by_wuxing",
+        "index": 1,
+        "desc": true
+      },
+      "weight": {
+        "rules": [
+          {
+            "hit": [
+              1
+            ],
+            "mul": 1.35
+          },
+          {
+            "hit": [
+              4
+            ],
+            "mul": 0.65
+          }
+        ]
+      }
+    },
+    "ni": {
+      "id": "ni",
+      "name": "逆炼",
+      "desc": "阴阳交替：首尾对撞，诸气皆烈",
+      "order": {
+        "kind": "alternate"
+      },
+      "weight": {
+        "rules": [
+          {
+            "hit": [],
+            "mul": 1.2
+          }
+        ]
+      }
+    }
+  },
+  "AFFIXES": [
+    {
+      "id": "liuxue",
+      "name": "流血",
+      "mech": "命中已流血目标时，流血层数 +1",
+      "cond": {
+        "sheng": [
+          "金生水"
+        ]
+      }
+    },
+    {
+      "id": "ranshao",
+      "name": "燃烧",
+      "mech": "每层燃烧使目标受到的火伤 +8%",
+      "cond": {
+        "sheng": [
+          "木生火"
+        ]
+      }
+    },
+    {
+      "id": "ningzhi",
+      "name": "凝滞",
+      "mech": "被减速的目标，闪避降低",
+      "cond": {
+        "dom": [
+          "水"
+        ],
+        "ke": [
+          "水克火"
+        ]
+      }
+    },
+    {
+      "id": "chuanto",
+      "name": "穿透",
+      "mech": "无视目标 30% 的护甲",
+      "cond": {
+        "dom": [
+          "金"
+        ],
+        "ke": [
+          "金克木"
+        ]
+      }
+    },
+    {
+      "id": "pojia",
+      "name": "破甲",
+      "mech": "每次命中削减目标护甲，可叠",
+      "cond": {
+        "sheng": [
+          "土生金"
+        ]
+      }
+    },
+    {
+      "id": "gandian",
+      "name": "感电",
+      "mech": "命中时向邻近敌人跳跃一次",
+      "cond": {
+        "sheng": [
+          "木生火"
+        ],
+        "ke": [
+          "金克木"
+        ]
+      }
+    },
+    {
+      "id": "dongjie",
+      "name": "冻结",
+      "mech": "叠满 4 层定身 1 息",
+      "cond": {
+        "dom": [
+          "水"
+        ],
+        "entropy_lt": 0.55
+      }
+    },
+    {
+      "id": "yinixue",
+      "name": "饮血",
+      "mech": "造成伤害的 15% 转为自身气血",
+      "cond": {
+        "sheng": [
+          "水生木"
+        ]
+      }
+    },
+    {
+      "id": "gongsheng",
+      "name": "共生",
+      "mech": "友方每人增伤，自身减伤",
+      "cond": {
+        "entropy_gt": 0.78
+      }
+    },
+    {
+      "id": "fanshi",
+      "name": "反噬",
+      "mech": "受击时反弹三成伤害，自身也受一成",
+      "cond": {
+        "outcome": "变异",
+        "conflict_ge_mutate": true
+      }
+    },
+    {
+      "id": "shiling",
+      "name": "噬灵",
+      "mech": "击杀时回复气力，溢出转为护盾",
+      "cond": {
+        "sheng": [
+          "火生土"
+        ],
+        "yuan_ge": 0.62
+      }
+    },
+    {
+      "id": "bengjie",
+      "name": "崩解",
+      "mech": "报废时炸开，波及周围",
+      "cond": {
+        "outcome": "变异",
+        "conflict_ge_fail_minus": 0.1
+      }
+    },
+    {
+      "id": "zhuohun",
+      "name": "灼魂",
+      "mech": "命中时按目标已损气血追加火伤",
+      "cond": {
+        "dom": [
+          "火"
+        ],
+        "entropy_gt": 0.5
+      }
+    },
+    {
+      "id": "chenyuan",
+      "name": "沉渊",
+      "mech": "受伤后下一次攻击无视闪避",
+      "cond": {
+        "dom": [
+          "土"
+        ],
+        "yuan_ge": 0.62
+      }
+    },
+    {
+      "id": "liekong",
+      "name": "裂空",
+      "mech": "连击第三段附带溅射",
+      "cond": {
+        "dom": [
+          "金"
+        ],
+        "conflict_lt": 0.4
+      }
+    },
+    {
+      "id": "huasheng",
+      "name": "化生",
+      "mech": "战斗中缓慢恢复周围友方气血",
+      "cond": {
+        "dom": [
+          "木"
+        ],
+        "entropy_gt": 0.6
+      }
+    },
+    {
+      "id": "cuidu",
+      "name": "淬毒",
+      "mech": "命中中毒目标时，毒性转移给邻近敌人",
+      "cond": {
+        "ke": [
+          "水克火"
+        ],
+        "sheng": [
+          "水生木"
+        ]
+      }
+    },
+    {
+      "id": "gangqi",
+      "name": "罡气",
+      "mech": "受到首次伤害时减伤一半",
+      "cond": {
+        "entropy_lt": 0.45,
+        "yuan_ge": 0.62
+      }
+    },
+    {
+      "id": "yinlei",
+      "name": "引雷",
+      "mech": "雨天伤害提升，晴天自伤",
+      "cond": {
+        "sheng": [
+          "水生木"
+        ],
+        "ke": [
+          "金克木"
+        ]
+      }
+    },
+    {
+      "id": "wujiu",
+      "name": "无咎",
+      "mech": "没有任何额外效果，但自身属性 +20%",
+      "cond": {
+        "conflict_lt": 0.28,
+        "entropy_ge": 0.55,
+        "entropy_le": 0.75
+      }
+    }
+  ],
+  "SUXING": {
+    "hantie": {
+      "id": "hantie",
+      "name": "寒铁",
+      "mech": "受击时使攻击者减速",
+      "mat": "xuantie"
+    },
+    "daore": {
+      "id": "daore",
+      "name": "导热",
+      "mech": "连续命中同一目标时伤害递增",
+      "mat": "chitong"
+    },
+    "chenya": {
+      "id": "chenya",
+      "name": "沉压",
+      "mech": "命中时有机会打断施法",
+      "mat": "qingqian"
+    },
+    "shengji": {
+      "id": "shengji",
+      "name": "生机",
+      "mech": "脱战后缓慢恢复气血",
+      "mat": "xueteng"
+    },
+    "jiedu": {
+      "id": "jiedu",
+      "name": "解毒",
+      "mech": "免疫中毒，并把毒性转为回血",
+      "mat": "hanlan"
+    },
+    "yinran": {
+      "id": "yinran",
+      "name": "引燃",
+      "mech": "火伤会向周围蔓延",
+      "mat": "huorongcao"
+    },
+    "qinghui": {
+      "id": "qinghui",
+      "name": "清辉",
+      "mech": "夜间造成的伤害提升",
+      "mat": "yuehuasha"
+    },
+    "houde": {
+      "id": "houde",
+      "name": "厚德",
+      "mech": "每战一次，受到致命伤时保留 1 点气血",
+      "mat": "disui"
+    },
+    "leiji": {
+      "id": "leiji",
+      "name": "雷殛",
+      "mech": "命中时有几率使目标麻痹一息",
+      "mat": "leijimu"
+    },
+    "xinghen": {
+      "id": "xinghen",
+      "name": "星痕",
+      "mech": "留下星力刻痕，遇同源之物共鸣",
+      "mat": "yuliuxingtie"
+    },
+    "yanxin": {
+      "id": "yanxin",
+      "name": "炎心",
+      "mech": "熄灭后仍可复燃，灼伤不散",
+      "mat": "ronghuojing"
+    },
+    "zhuo": {
+      "id": "zhuo",
+      "name": "浊",
+      "mech": "地火浊气，命中削弱敌方闪避",
+      "mat": "_fire"
+    },
+    "jing": {
+      "id": "jing",
+      "name": "净",
+      "mech": "三昧焚尽杂质，炼成之物冲突自减",
+      "mat": "_fire"
+    },
+    "fen": {
+      "id": "fen",
+      "name": "焚",
+      "mech": "离火附灼，火伤不再熄灭",
+      "mat": "_fire"
+    },
+    "shi": {
+      "id": "shi",
+      "name": "蚀",
+      "mech": "冥火蚀骨，命中削减目标护甲",
+      "mat": "_fire"
+    },
+    "shenghuo": {
+      "id": "shenghuo",
+      "name": "生生",
+      "mech": "青莲火意，缓慢回复气血",
+      "mat": "_fire"
+    },
+    "zhen": {
+      "id": "zhen",
+      "name": "震",
+      "mech": "雷火震魂，几率使其定身",
+      "mat": "_fire"
+    },
+    "hua": {
+      "id": "hua",
+      "name": "化",
+      "mech": "道火化形，随机得一条他性",
+      "mat": "_fire"
+    },
+    "linggu": {
+      "id": "linggu",
+      "name": "灵谷",
+      "mech": "食后气力缓复，可代一餐",
+      "mat": "lingmi"
+    },
+    "xianxiang": {
+      "id": "xianxiang",
+      "name": "鲜香",
+      "mech": "提味，同席之人皆增一档",
+      "mat": "shanjun"
+    },
+    "qingxin": {
+      "id": "qingxin",
+      "name": "清心",
+      "mech": "解郁缓怒，吃后心气平",
+      "mat": "qingshu"
+    },
+    "xueqi": {
+      "id": "xueqi",
+      "name": "血气",
+      "mech": "补元气，食后气血充盈",
+      "mat": "lingshourou"
+    },
+    "tianjin": {
+      "id": "tianjin",
+      "name": "天津",
+      "mech": "生津解渴，缓「恐」",
+      "mat": "zhuguo"
+    },
+    "mawei": {
+      "id": "mawei",
+      "name": "麻味",
+      "mech": "麻舌警醒，缓「思」",
+      "mat": "shanjiao"
+    }
+  }
+}

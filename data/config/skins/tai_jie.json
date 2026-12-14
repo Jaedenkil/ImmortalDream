@@ -1,0 +1,45 @@
+{
+  "id": "tai_jie",
+  "label": "太极界",
+  "env": {
+    "sky_top": "#61779F",
+    "sky_horizon": "#B8CCE0",
+    "ground_horizon": "#B8CCE0",
+    "fog_color": "#BFCEE3",
+    "fog_density": 0.0022,
+    "ambient": 0.6,
+    "sun_energy": 1.0,
+    "sun_color": "#FFF5E0",
+    "sun_frozen": false
+  },
+  "terrain_tint": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "grass_tint": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "tree_tint": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "water_albedo": [
+    0.25,
+    0.55,
+    0.85,
+    0.55
+  ],
+  "water_emission": [
+    0.08,
+    0.22,
+    0.38,
+    1.0
+  ],
+  "water_emission_energy": 0.25,
+  "ghosts_visible": false,
+  "pausable": true
+}

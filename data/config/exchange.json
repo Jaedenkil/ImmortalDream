@@ -1,0 +1,20 @@
+{
+  "exchanges": [
+    {
+      "FROM": "falu",
+      "TO": "tongbao",
+      "SPREAD": "SELL",
+      "DAILY_MAX": 3,
+      "UNLOCK": "",
+      "NOTE": "修士携法箓下凡；比率由 GlobalParams 的法箓面值×卖价折扣派生，每日至多三道"
+    },
+    {
+      "FROM": "tongbao",
+      "TO": "falu",
+      "SPREAD": "BUY",
+      "DAILY_MAX": 1,
+      "UNLOCK": "q_rice",
+      "NOTE": "凡俗通宝换法箓；比率由面值×买价溢价派生，须有引荐，每日一道"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "sim-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "象数推演实验台：验证十层 55 槽模型的参数、数值与结构。零依赖。",
+  "scripts": {
+    "report": "node cli/report.mjs",
+    "view": "node view/serve.mjs"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "items": [
+    {
+      "ID": "tongbao",
+      "NAME": "通宝",
+      "TYPE": "currency",
+      "ROLE": "coin",
+      "TRADABLE": true,
+      "CAP": 0,
+      "WORLD": "",
+      "HUD_PRIORITY": 1,
+      "COLOR": "#C9A227"
+    },
+    {
+      "ID": "falu",
+      "NAME": "法箓",
+      "TYPE": "currency",
+      "ROLE": "cast",
+      "TRADABLE": true,
+      "CAP": 0,
+      "WORLD": "",
+      "HUD_PRIORITY": 2,
+      "COLOR": "#7FD4C1"
+    },
+    {
+      "ID": "yuanchen",
+      "NAME": "渊尘",
+      "TYPE": "currency",
+      "ROLE": "world",
+      "TRADABLE": false,
+      "CAP": 0,
+      "WORLD": "xu_yuan",
+      "HUD_PRIORITY": 3,
+      "COLOR": "#7A4E86"
+    },
+    {
+      "ID": "lingshi",
+      "NAME": "灵石",
+      "TYPE": "material",
+      "TRADABLE": true,
+      "PRICE_SELL": {
+        "tongbao": 10
+      },
+      "COLOR": "#E5DFD0",
+      "STACK": 999,
+      "RARITY": "凡品",
+      "USE": ""
+    },
+    {
+      "ID": "lingdao_seed",
+      "NAME": "灵稻种子",
+      "TYPE": "seed",
+      "SEED_OF": "lingdao",
+      "PRICE_BUY": {
+        "tongbao": 10
+      },
+      "PRICE_SELL": {
+        "tongbao": 3
+      },
+      "COLOR": "#6E563E",
+      "STACK": 99,
+      "RARITY": "凡品",
+      "USE": "plant"
+    },
+    {
+      "ID": "chixiaohua_seed",
+      "NAME": "赤霄花种子",
+      "TYPE": "seed",
+      "SEED_OF": "chixiaohua",
+      "PRICE_BUY": {
+        "tongbao": 15
+      },
+      "PRICE_SELL": {
+        "tongbao": 5
+      },
+      "COLOR": "#8C3A24",
+      "STACK": 99,
+      "RARITY": "下品",
+      "USE": "plant"
+    },
+    {
+      "ID": "rice",
+      "NAME": "灵米",
+      "TYPE": "crop",
+      "TRADABLE": true,
+      "PRICE_SELL": {
+        "tongbao": 6
+      },
+      "COLOR": "#D8C9A3",
+      "STACK": 999,
+      "RARITY": "凡品",
+      "USE": ""
+    },
+    {
+      "ID": "chixiaohua",
+      "NAME": "赤霄花",
+      "TYPE": "crop",
+      "TRADABLE": true,
+      "PRICE_SELL": {
+        "tongbao": 9
+      },
+      "COLOR": "#E07B3E",
+      "STACK": 999,
+      "RARITY": "下品",
+      "USE": ""
+    }
+  ]
+}

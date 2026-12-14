@@ -1,0 +1,1274 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites id="2026-12-13" name="report_1" tests="72" failures="139" skipped="0" flaky="0" time="0.000">
+	<testsuite id="0" name="test_config_loader" package="test" timestamp="2026-12-12T16:20:36" hostname="localhost" tests="10" failures="0" errors="0" skipped="0" flaky="0" time="0.046">
+		<testcase name="test_default_profile_loaded" classname="test_config_loader" time="0.004">
+		</testcase>
+		<testcase name="test_param_returns_value_and_fallback" classname="test_config_loader" time="0.002">
+		</testcase>
+		<testcase name="test_module_params_is_copy" classname="test_config_loader" time="0.002">
+		</testcase>
+		<testcase name="test_coerce_int" classname="test_config_loader" time="0.002">
+		</testcase>
+		<testcase name="test_coerce_float" classname="test_config_loader" time="0.002">
+		</testcase>
+		<testcase name="test_coerce_bool" classname="test_config_loader" time="0.003">
+		</testcase>
+		<testcase name="test_coerce_vector3" classname="test_config_loader" time="0.002">
+		</testcase>
+		<testcase name="test_coerce_color" classname="test_config_loader" time="0.002">
+		</testcase>
+		<testcase name="test_set_skin_emits_and_applies" classname="test_config_loader" time="0.002">
+		</testcase>
+		<testcase name="test_missing_profile_returns_false" classname="test_config_loader" time="0.003">
+		</testcase>
+	</testsuite>
+	<testsuite id="1" name="test_deduce_engine" package="test" timestamp="2026-12-12T16:20:36" hostname="localhost" tests="5" failures="0" errors="0" skipped="0" flaky="0" time="0.027">
+		<testcase name="test_contract_version_rejected" classname="test_deduce_engine" time="0.002">
+		</testcase>
+		<testcase name="test_missing_participants" classname="test_deduce_engine" time="0.001">
+		</testcase>
+		<testcase name="test_ok_result_shape" classname="test_deduce_engine" time="0.002">
+		</testcase>
+		<testcase name="test_validate_catches_bad_slots" classname="test_deduce_engine" time="0.002">
+		</testcase>
+		<testcase name="test_validate_catches_out_of_range" classname="test_deduce_engine" time="0.002">
+		</testcase>
+	</testsuite>
+	<testsuite id="2" name="test_deduce_layers" package="test" timestamp="2026-12-12T16:20:36" hostname="localhost" tests="3" failures="0" errors="0" skipped="0" flaky="0" time="0.068">
+		<testcase name="test_all_materials_match_reference" classname="test_deduce_layers" time="0.041">
+		</testcase>
+		<testcase name="test_slot_count_and_range" classname="test_deduce_layers" time="0.005">
+		</testcase>
+		<testcase name="test_unknown_material_returns_empty" classname="test_deduce_layers" time="0.003">
+		</testcase>
+	</testsuite>
+	<testsuite id="3" name="test_deduce_simlab" package="test" timestamp="2026-12-12T16:20:36" hostname="localhost" tests="3" failures="136" errors="18" skipped="0" flaky="0" time="0.071">
+		<testcase name="test_deduce_matches_reference" classname="test_deduce_simlab" time="0.043">
+			<error message="ERROR: res://test/test_deduce_simlab.gd:170" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid access to property or key 'name' on a base object of type 'Dictionary'.'
+	at 'run' in res://core/deduce/deduce_simlab.gd:170
+	at '_run_case' in res://test/test_deduce_simlab.gd:109
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:118
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:66" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid call. Nonexistent 'int' constructor.'
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:66
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:124
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:66" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid call. Nonexistent 'int' constructor.'
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:66
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:145
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:170" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid access to property or key 'name' on a base object of type 'Dictionary'.'
+	at 'run' in res://core/deduce/deduce_simlab.gd:170
+	at '_run_case' in res://test/test_deduce_simlab.gd:109
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:118
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:66" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid call. Nonexistent 'int' constructor.'
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:66
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:124
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:66" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid call. Nonexistent 'int' constructor.'
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:66
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:145
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:170" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid access to property or key 'name' on a base object of type 'Dictionary'.'
+	at 'run' in res://core/deduce/deduce_simlab.gd:170
+	at '_run_case' in res://test/test_deduce_simlab.gd:109
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:118
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:66" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid call. Nonexistent 'int' constructor.'
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:66
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:124
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:66" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid call. Nonexistent 'int' constructor.'
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:66
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:145
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:170" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid access to property or key 'name' on a base object of type 'Dictionary'.'
+	at 'run' in res://core/deduce/deduce_simlab.gd:170
+	at '_run_case' in res://test/test_deduce_simlab.gd:109
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:118
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:66" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid call. Nonexistent 'int' constructor.'
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:66
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:124
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:66" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid call. Nonexistent 'int' constructor.'
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:66
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:145
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:170" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid access to property or key 'name' on a base object of type 'Dictionary'.'
+	at 'run' in res://core/deduce/deduce_simlab.gd:170
+	at '_run_case' in res://test/test_deduce_simlab.gd:109
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:118
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:66" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid call. Nonexistent 'int' constructor.'
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:66
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:124
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:66" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid call. Nonexistent 'int' constructor.'
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:66
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:145
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:170" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid access to property or key 'name' on a base object of type 'Dictionary'.'
+	at 'run' in res://core/deduce/deduce_simlab.gd:170
+	at '_run_case' in res://test/test_deduce_simlab.gd:109
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:118
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:66" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid call. Nonexistent 'int' constructor.'
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:66
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:124
+]]>
+			</error>
+			<error message="ERROR: res://test/test_deduce_simlab.gd:66" type="ABORT">
+<![CDATA[
+Godot Runtime Error !
+  'Invalid call. Nonexistent 'int' constructor.'
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:66
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:145
+]]>
+			</error>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:119" type="FAILURE">
+<![CDATA[
+第 1 个场景: 模拟器返回空字典
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:119
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 1 个场景 name: 期望 流血破甲·玄铁刃, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:122
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 1 个场景 outcome: 期望 成器, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:123
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 1 个场景 tierName: 期望 珍, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:125
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 1 个场景 yuan: 期望 0.66, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:126
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 1 个场景 conflict: 期望 0.0, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:127
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 1 个场景 entropy: 期望 0.3621, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:128
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 1 个场景 purity: 期望 0.0, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:129
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 1 个场景 wuxing.size: 期望 5, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:130
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 1 个场景 qizhi.size: 期望 8, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:131
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 1 个场景 dom: 期望 金, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:132
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 1 个场景 domQizhi: 期望 坎, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:133
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 1 个场景 cai.size: 期望 3, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:134
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 1 个场景 liuqi.size: 期望 6, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:135
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 1 个场景 qiqing.size: 期望 7, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:136
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 1 个场景 state: 期望 solid, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:137
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 1 个场景 sheng: 期望 0.0, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:138
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 1 个场景 pExact: 期望 0.9999, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:141
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:100" type="FAILURE">
+<![CDATA[
+第 1 个场景 affixes: 期望 ["gangqi", "liekong", "liuxue", "pojia"], 实际 []
+	at '_assert_ids_equal' in res://test/test_deduce_simlab.gd:100
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:142
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:100" type="FAILURE">
+<![CDATA[
+第 1 个场景 suxing: 期望 ["hantie"], 实际 []
+	at '_assert_ids_equal' in res://test/test_deduce_simlab.gd:100
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:143
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 1 个场景 slots.size: 期望 55, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:144
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 1 个场景 signature: 期望 成器|4|gangqi,liekong,liuxue,pojia|hantie, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:146
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:68" type="FAILURE">
+<![CDATA[
+第 1 个场景 steps_count: 期望 1, 实际 0
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:68
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:148
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:119" type="FAILURE">
+<![CDATA[
+第 2 个场景: 模拟器返回空字典
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:119
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 2 个场景 name: 期望 破甲裂空·赤铜刃, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:122
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 2 个场景 outcome: 期望 成器, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:123
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 2 个场景 tierName: 期望 良, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:125
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 2 个场景 yuan: 期望 0.55, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:126
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 2 个场景 conflict: 期望 0.0, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:127
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 2 个场景 entropy: 期望 0.4111, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:128
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 2 个场景 purity: 期望 0.0, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:129
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 2 个场景 wuxing.size: 期望 5, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:130
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 2 个场景 qizhi.size: 期望 8, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:131
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 2 个场景 dom: 期望 金, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:132
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 2 个场景 domQizhi: 期望 兑, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:133
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 2 个场景 cai.size: 期望 3, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:134
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 2 个场景 liuqi.size: 期望 6, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:135
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 2 个场景 qiqing.size: 期望 7, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:136
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 2 个场景 state: 期望 solid, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:137
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 2 个场景 sheng: 期望 0.0, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:138
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 2 个场景 pExact: 期望 0.9999, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:141
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:100" type="FAILURE">
+<![CDATA[
+第 2 个场景 affixes: 期望 ["liekong", "pojia"], 实际 []
+	at '_assert_ids_equal' in res://test/test_deduce_simlab.gd:100
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:142
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:100" type="FAILURE">
+<![CDATA[
+第 2 个场景 suxing: 期望 ["daore"], 实际 []
+	at '_assert_ids_equal' in res://test/test_deduce_simlab.gd:100
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:143
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 2 个场景 slots.size: 期望 55, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:144
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 2 个场景 signature: 期望 成器|3|liekong,pojia|daore, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:146
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:68" type="FAILURE">
+<![CDATA[
+第 2 个场景 steps_count: 期望 1, 实际 0
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:68
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:148
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:119" type="FAILURE">
+<![CDATA[
+第 3 个场景: 模拟器返回空字典
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:119
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 3 个场景 name: 期望 破甲裂空·玄铁刃, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:122
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 3 个场景 outcome: 期望 成器, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:123
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 3 个场景 tierName: 期望 良, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:125
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 3 个场景 yuan: 期望 0.5859, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:126
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 3 个场景 conflict: 期望 0.3901, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:127
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 3 个场景 entropy: 期望 0.6501, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:128
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 3 个场景 purity: 期望 0.0351, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:129
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 3 个场景 wuxing.size: 期望 5, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:130
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 3 个场景 qizhi.size: 期望 8, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:131
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 3 个场景 dom: 期望 金, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:132
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 3 个场景 domQizhi: 期望 坎, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:133
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 3 个场景 cai.size: 期望 3, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:134
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 3 个场景 liuqi.size: 期望 6, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:135
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 3 个场景 qiqing.size: 期望 7, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:136
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 3 个场景 state: 期望 solid, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:137
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 3 个场景 sheng: 期望 0.0827, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:138
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 3 个场景 pExact: 期望 0.9999, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:141
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:100" type="FAILURE">
+<![CDATA[
+第 3 个场景 affixes: 期望 ["liekong", "pojia"], 实际 []
+	at '_assert_ids_equal' in res://test/test_deduce_simlab.gd:100
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:142
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:100" type="FAILURE">
+<![CDATA[
+第 3 个场景 suxing: 期望 ["hantie"], 实际 []
+	at '_assert_ids_equal' in res://test/test_deduce_simlab.gd:100
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:143
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 3 个场景 slots.size: 期望 55, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:144
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 3 个场景 signature: 期望 成器|3|liekong,pojia|hantie, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:146
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:68" type="FAILURE">
+<![CDATA[
+第 3 个场景 steps_count: 期望 2, 实际 0
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:68
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:148
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:119" type="FAILURE">
+<![CDATA[
+第 4 个场景: 模拟器返回空字典
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:119
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 4 个场景 name: 期望 废料·玄铁, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:122
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 4 个场景 outcome: 期望 炸炉, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:123
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 4 个场景 tierName: 期望 废, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:125
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 4 个场景 yuan: 期望 0.0, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:126
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 4 个场景 conflict: 期望 1.2188, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:127
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 4 个场景 entropy: 期望 0.7758, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:128
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 4 个场景 purity: 期望 0.0237, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:129
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 4 个场景 wuxing.size: 期望 5, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:130
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 4 个场景 qizhi.size: 期望 8, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:131
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 4 个场景 dom: 期望 火, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:132
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 4 个场景 domQizhi: 期望 坤, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:133
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 4 个场景 cai.size: 期望 3, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:134
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 4 个场景 liuqi.size: 期望 6, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:135
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 4 个场景 qiqing.size: 期望 7, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:136
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 4 个场景 state: 期望 solid, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:137
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 4 个场景 sheng: 期望 0.0873, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:138
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:81" type="FAILURE">
+<![CDATA[
+第 4 个场景 deviation: 期望 最后关头气机散了 —— 天意, 实际 null
+	at '_assert_nullable_str_field' in res://test/test_deduce_simlab.gd:81
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:139
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 4 个场景 pExact: 期望 0.5152, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:141
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:100" type="FAILURE">
+<![CDATA[
+第 4 个场景 affixes: 期望 ["bengjie", "fanshi"], 实际 []
+	at '_assert_ids_equal' in res://test/test_deduce_simlab.gd:100
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:142
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 4 个场景 slots.size: 期望 55, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:144
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 4 个场景 signature: 期望 炸炉|0|bengjie,fanshi|, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:146
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:68" type="FAILURE">
+<![CDATA[
+第 4 个场景 steps_count: 期望 2, 实际 0
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:68
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:148
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:119" type="FAILURE">
+<![CDATA[
+第 5 个场景: 模拟器返回空字典
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:119
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 5 个场景 name: 期望 燃烧穿透·赤铜刃, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:122
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 5 个场景 outcome: 期望 成器, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:123
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 5 个场景 tierName: 期望 常, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:125
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 5 个场景 yuan: 期望 0.484, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:126
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 5 个场景 conflict: 期望 0.7604, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:127
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 5 个场景 entropy: 期望 0.8332, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:128
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 5 个场景 purity: 期望 0.0535, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:129
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 5 个场景 wuxing.size: 期望 5, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:130
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 5 个场景 qizhi.size: 期望 8, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:131
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 5 个场景 dom: 期望 金, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:132
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 5 个场景 domQizhi: 期望 坤, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:133
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 5 个场景 cai.size: 期望 3, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:134
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 5 个场景 liuqi.size: 期望 6, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:135
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 5 个场景 qiqing.size: 期望 7, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:136
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 5 个场景 state: 期望 solid, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:137
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 5 个场景 sheng: 期望 0.8218, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:138
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 5 个场景 pExact: 期望 0.9757, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:141
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:100" type="FAILURE">
+<![CDATA[
+第 5 个场景 affixes: 期望 ["chuanto", "gandian", "gongsheng", "ranshao", "yinixue", "yinlei"], 实际 []
+	at '_assert_ids_equal' in res://test/test_deduce_simlab.gd:100
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:142
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:100" type="FAILURE">
+<![CDATA[
+第 5 个场景 suxing: 期望 ["daore"], 实际 []
+	at '_assert_ids_equal' in res://test/test_deduce_simlab.gd:100
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:143
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 5 个场景 slots.size: 期望 55, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:144
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 5 个场景 signature: 期望 成器|2|chuanto,gandian,gongsheng,ranshao,yinixue,yinlei|daore, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:146
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:68" type="FAILURE">
+<![CDATA[
+第 5 个场景 steps_count: 期望 3, 实际 0
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:68
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:148
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:119" type="FAILURE">
+<![CDATA[
+第 6 个场景: 模拟器返回空字典
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:119
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 6 个场景 name: 期望 废料·玄铁, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:122
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 6 个场景 outcome: 期望 炸炉, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:123
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 6 个场景 tierName: 期望 废, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:125
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 6 个场景 yuan: 期望 0.0, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:126
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 6 个场景 conflict: 期望 1.5661, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:127
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 6 个场景 entropy: 期望 0.6314, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:128
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 6 个场景 purity: 期望 0.096, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:129
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 6 个场景 wuxing.size: 期望 5, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:130
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 6 个场景 qizhi.size: 期望 8, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:131
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 6 个场景 dom: 期望 金, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:132
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 6 个场景 domQizhi: 期望 坎, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:133
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 6 个场景 cai.size: 期望 3, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:134
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 6 个场景 liuqi.size: 期望 6, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:135
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 6 个场景 qiqing.size: 期望 7, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:136
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 6 个场景 state: 期望 solid, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:137
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 6 个场景 sheng: 期望 1.2365, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:138
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:53" type="FAILURE">
+<![CDATA[
+第 6 个场景 pExact: 期望 0.9993, 实际 <null>
+	at '_assert_near_field' in res://test/test_deduce_simlab.gd:53
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:141
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:58" type="FAILURE">
+<![CDATA[
+第 6 个场景 slots.size: 期望 55, 实际 0
+	at '_assert_near_array' in res://test/test_deduce_simlab.gd:58
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:144
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:73" type="FAILURE">
+<![CDATA[
+第 6 个场景 signature: 期望 炸炉|0||, 实际 <null>
+	at '_assert_str_field' in res://test/test_deduce_simlab.gd:73
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:146
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_deduce_simlab.gd:68" type="FAILURE">
+<![CDATA[
+第 6 个场景 steps_count: 期望 4, 实际 0
+	at '_assert_int_field' in res://test/test_deduce_simlab.gd:68
+	at 'test_deduce_matches_reference' in res://test/test_deduce_simlab.gd:148
+]]>
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite id="4" name="test_event_bus" package="test" timestamp="2026-12-12T16:20:36" hostname="localhost" tests="5" failures="2" errors="0" skipped="0" flaky="0" time="0.019">
+		<testcase name="test_dispatch_order_by_order_field" classname="test_event_bus" time="0.003">
+		</testcase>
+		<testcase name="test_payload_delivered" classname="test_event_bus" time="0.003">
+			<failure message="FAILED: res://test/test_event_bus.gd:38" type="FAILURE">
+<![CDATA[
+Expecting:
+ 'q_rice'
+ but was
+ 'q_rice'
+	at 'test_payload_delivered' in res://test/test_event_bus.gd:38
+]]>
+			</failure>
+			<failure message="FAILED: res://test/test_event_bus.gd:39" type="FAILURE">
+<![CDATA[
+Expecting:
+ 3
+ but was
+ 0
+	at 'test_payload_delivered' in res://test/test_event_bus.gd:39
+]]>
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite id="5" name="test_inventory" package="test" timestamp="2026-12-12T16:20:36" hostname="localhost" tests="30" failures="0" errors="0" skipped="0" flaky="0" time="0.151">
+		<testcase name="test_initial_money" classname="test_inventory" time="0.002">
+		</testcase>
+		<testcase name="test_add_and_spend" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_spend_insufficient" classname="test_inventory" time="0.004">
+		</testcase>
+		<testcase name="test_reject_unknown_and_non_positive" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_price_schema_compat" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_pay_atomic_multi_currency" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_exchange_rate_and_fee" classname="test_inventory" time="0.004">
+		</testcase>
+		<testcase name="test_exchange_fee_paid" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_exchange_unlock_gate" classname="test_inventory" time="0.002">
+		</testcase>
+		<testcase name="test_cap_clamp" classname="test_inventory" time="0.004">
+		</testcase>
+		<testcase name="test_currency_ids_and_tradable" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_earned_survives_spending" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_role_world_faction" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_exchange_integer_rate_pair" classname="test_inventory" time="0.004">
+		</testcase>
+		<testcase name="test_daily_remaining_unlimited" classname="test_inventory" time="0.004">
+		</testcase>
+		<testcase name="test_exchange_blocked_by_missing_currency" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_spread_sell_lot" classname="test_inventory" time="0.002">
+		</testcase>
+		<testcase name="test_spread_lot_must_be_multiple" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_daily_limit_counts_lots" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_exchange_info_report_lot" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_initial_items_granted" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_harvest_flow_simulation" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_slots_exclude_currency" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_slots_sorted_seed_first" classname="test_inventory" time="0.004">
+		</testcase>
+		<testcase name="test_hotbar_autofill_and_select" classname="test_inventory" time="0.002">
+		</testcase>
+		<testcase name="test_hotbar_cleared_when_item_runs_out" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_consume_selected_only_selected_slot" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_consume_selected_empty_slot_fails" classname="test_inventory" time="0.002">
+		</testcase>
+		<testcase name="test_consume_exhausted_keeps_index_when_no_auto_switch" classname="test_inventory" time="0.003">
+		</testcase>
+		<testcase name="test_hotbar_is_empty_and_selected_count" classname="test_inventory" time="0.003">
+		</testcase>
+	</testsuite>
+	<testsuite id="6" name="test_scene_smoke" package="test" timestamp="2026-12-12T16:20:36" hostname="localhost" tests="4" failures="1" errors="0" skipped="0" flaky="0" time="0.861">
+		<testcase name="test_world_profile_applied" classname="test_scene_smoke" time="0.610">
+		</testcase>
+		<testcase name="test_all_modules_registered" classname="test_scene_smoke" time="0.236">
+			<failure message="FAILED: res://test/test_scene_smoke.gd:43" type="FAILURE">
+<![CDATA[
+Expecting:
+ 14
+ but was
+ 16
+	at 'test_all_modules_registered' in res://test/test_scene_smoke.gd:43
+]]>
+			</failure>
+		</testcase>
+	</testsuite>
+	<testsuite id="7" name="test_service_registry" package="test" timestamp="2026-12-12T16:20:37" hostname="localhost" tests="5" failures="0" errors="0" skipped="0" flaky="0" time="0.041">
+		<testcase name="test_register_and_get" classname="test_service_registry" time="0.002">
+		</testcase>
+		<testcase name="test_missing_service" classname="test_service_registry" time="0.003">
+		</testcase>
+		<testcase name="test_overwrite_keeps_single_entry" classname="test_service_registry" time="0.003">
+		</testcase>
+		<testcase name="test_invalid_register_ignored" classname="test_service_registry" time="0.004">
+		</testcase>
+		<testcase name="test_clear" classname="test_service_registry" time="0.003">
+		</testcase>
+	</testsuite>
+	<testsuite id="8" name="test_settings_sanitize" package="test" timestamp="2026-12-12T16:20:37" hostname="localhost" tests="7" failures="0" errors="0" skipped="0" flaky="0" time="0.047">
+		<testcase name="test_choice_valid_passes" classname="test_settings_sanitize" time="0.003">
+		</testcase>
+		<testcase name="test_choice_invalid_falls_back" classname="test_settings_sanitize" time="0.004">
+		</testcase>
+		<testcase name="test_choice_values_mapping" classname="test_settings_sanitize" time="0.002">
+		</testcase>
+		<testcase name="test_slider_clamps" classname="test_settings_sanitize" time="0.003">
+		</testcase>
+		<testcase name="test_slider_garbage_uses_default" classname="test_settings_sanitize" time="0.002">
+		</testcase>
+		<testcase name="test_toggle_loose_match" classname="test_settings_sanitize" time="0.001">
+		</testcase>
+		<testcase name="test_unknown_item_rejected" classname="test_settings_sanitize" time="0.003">
+		</testcase>
+	</testsuite>
+</testsuites>

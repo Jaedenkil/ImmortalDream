@@ -1,0 +1,39 @@
+:root {
+  --bg: #0f1117;
+  --panel: #161922;
+  --line: #242938;
+  --fg: #d9dce6;
+  --dim: #7c8394;
+  --acc: #c8a45c;
+  --ok: #5fa87a;
+  --bad: #c8584f;
+  --blue: #5a8fd6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.6 "Microsoft YaHei", system-ui, sans-serif;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  background: #1e2230;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 12px;
+}
+button:hover { border-color: var(--acc); }
+button.on { background: var(--acc); color: #1a1508; border-color: var(--acc); font-weight: 600; }
+input[type="range"] { width: 100%; accent-color: var(--acc); }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--line); }
+th { color: var(--dim); font-weight: 500; }
+td:first-child, th:first-child { text-align: left; }
+.mono { font-variant-numeric: tabular-nums; }
+.dim { color: var(--dim); }
+.ok { color: var(--ok); }
+.bad { color: var(--bad); }
+.acc { color: var(--acc); }

@@ -1,0 +1,105 @@
+{
+  "skin_switched": {
+    "desc": "皮肤（世界墨水）切换通知",
+    "params": [
+      "skin_id"
+    ]
+  },
+  "quest_accepted": {
+    "desc": "任务被接受",
+    "params": [
+      "id",
+      "title",
+      "desc",
+      "count"
+    ]
+  },
+  "quest_progress": {
+    "desc": "任务进度变化",
+    "params": [
+      "id",
+      "title",
+      "cur",
+      "count"
+    ]
+  },
+  "quest_ready": {
+    "desc": "任务目标达成，可交付",
+    "params": [
+      "id",
+      "title"
+    ]
+  },
+  "quest_completed": {
+    "desc": "任务完成",
+    "params": [
+      "id",
+      "title",
+      "reward"
+    ]
+  },
+  "rice_changed": {
+    "desc": "灵米总数变化（收获时）",
+    "params": [
+      "total"
+    ]
+  },
+  "farm_hour_rate": {
+    "desc": "田地时令倍率变化",
+    "params": [
+      "mul",
+      "period"
+    ]
+  },
+  "mouse_click": {
+    "desc": "鼠标点击（按下-松开且位移小）",
+    "params": [
+      "button",
+      "position"
+    ]
+  },
+  "mouse_drag": {
+    "desc": "鼠标拖拽中（超过阈值后的每条移动）",
+    "params": [
+      "button",
+      "relative"
+    ]
+  },
+  "mouse_wheel": {
+    "desc": "滚轮",
+    "params": [
+      "delta"
+    ]
+  },
+  "interact": {
+    "desc": "独立交互键",
+    "params": []
+  },
+  "dialogue_started": {
+    "desc": "对话开始（气泡打开）",
+    "params": [
+      "file"
+    ]
+  },
+  "dialogue_ended": {
+    "desc": "对话结束",
+    "params": [
+      "file"
+    ]
+  },
+  "item_changed": {
+    "desc": "物品数量变化（含灵石）",
+    "params": [
+      "id",
+      "count",
+      "delta"
+    ]
+  },
+  "hotbar_changed": {
+    "desc": "快捷栏槽位或选中项变化",
+    "params": [
+      "index",
+      "id"
+    ]
+  }
+}

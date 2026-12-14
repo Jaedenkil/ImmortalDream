@@ -1,0 +1,54 @@
+~ start
+
+if QuestBridge.state_of() == "AVAILABLE"
+	老修士: 小友留步。观你根骨尚可，可愿帮老朽一个忙？
+	老修士: 广场东边的灵田荒了许久。你若能收五斗灵米交来，老朽自有法箓相谢。
+	- 我去看看
+		do QuestBridge.accept()
+		老修士: 好。走近灵田，右键点地块播种，熟了再点一次收取。
+		return
+	- 容我想想
+		老修士: 不急，那灵田又不会自己跑了。
+		return
+	- 打听坊市行情
+		=> fangshi
+elif QuestBridge.state_of() == "ACTIVE"
+	老修士: 灵米收得如何了？
+	- 这就去收
+		老修士: 去吧，日头正好。
+		return
+	- 收了，但不知如何交付
+		老修士: 攒够了再来寻我，我就在这儿。
+		return
+elif QuestBridge.state_of() == "READY"
+	老修士: 我瞧你腰间鼓鼓囊囊，灵米可是收齐了？
+	- 交付灵米
+		if QuestBridge.can_deliver()
+			do QuestBridge.deliver()
+				老修士: 好，好。这道法箓你收着——凡俗的铜臭换不来它，往后你自会明白。
+		else
+			老修士: 你腰间这几份米还不够数，再去灵田里收些来。
+		return
+	- 再让我看看
+		老修士: 不急，东西跑不了。
+		return
+else
+	老修士: 多亏了你，灵田又活了。不过……夜里虚渊的动静，近来大了些。（待续）
+	return
+
+~ fangshi
+老修士: 坊市钱庄的规矩：法箓一道换通宝九十枚，每日至多三道。
+if Wallet.balance("falu") > 0 and Wallet.daily_remaining("falu", "tongbao") > 0
+	老修士: 你身上带着法箓，要不要换些通宝使？
+	- 用一道法箓换九十枚通宝
+		do Wallet.exchange("falu", "tongbao", 90)
+			老修士: 换好了，钱庄记在账上。
+		return
+else
+	老修士: 你身上无法箓，这买卖做不成。
+- 反面呢？
+	老修士: 通宝一千枚，才通融法箓一道。还得有老朽这样的人替你引荐。
+	老修士: 你修行粗浅，这条门路暂且用不上。
+	return
+- 不换了
+	return

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="x-ua-compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>GdUnit4 Testsuite</title>
+	<link rel="stylesheet" href="../css/styles.css">
+	<link href="../css/breadcrumb.css" rel="stylesheet" type="text/css" />
+
+	<script src="https://code.jquery.com/jquery-3.6.4.js"></script>
+	<script>
+		$(document).ready(function () {
+			var report_view = $('#report_area').find('.report-column')
+
+			$('#report-table tr').click(function () {
+				var report = $(this).find('.report-column').html();
+				report_view.html(report)
+				$('.selected').removeClass('selected');
+				$(this).addClass('selected');
+			});
+		});
+	</script>
+</head>
+
+<body>
+	<header>
+		<div class="logo">
+			<img src="../css/logo.png" alt="GdUnit4 Logo">
+			<span>GdUnit4</span>
+		</div>
+		<div class="report-container">
+			<h1>Testsuite Report</h1>
+			<div>
+				<span class="label">res://test/test_deduce_simlab.gd</span>
+			</div>
+			<div class="summary">
+				<div class="summary-item">
+					<span class="label">Tests</span>
+					<span class="value">3</span>
+				</div>
+				<div class="summary-item">
+					<span class="label">Skipped</span>
+					<span class="value">0</span>
+				</div>
+				<div class="summary-item">
+					<span class="label">Flaky</span>
+					<span class="value">0</span>
+				</div>
+				<div class="summary-item">
+					<span class="label">Failures</span>
+					<span class="value">154</span>
+				</div>
+				<div class="summary-item">
+					<span class="label">Orphans</span>
+					<span class="value">0</span>
+				</div>
+				<div class="summary-item">
+					<span class="label">Duration</span>
+					<span class="value">71ms</span>
+				</div>
+				<div class="success-rate">
+					<div class="check-icon status-error">✓</div>
+					<div class="rate-text">
+						<span class="label">Success Rate</span>
+						<span class="value">0%</span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="breadcrumb">
+			<a href="../index.html"><span>All</span></a>
+			<a href="../path/test.html"><span>test</span></a>
+			<a class="active" href="#"><span>test_deduce_simlab</span></a>
+		</div>
+	</header>
+
+	<main>
+		<div class="tab-report-grid">
+			<div class="grid-item tab">
+				<table id="report-table">
+					<thead>
+						<tr>
+							<th>Testcase</th>
+							<th>Result</th>
+							<th>Skipped</th>
+							<th>Orphans</th>
+							<th>Duration</th>
+							<th class="report-column">Report</th>
+						</tr>
+					</thead>
+					<tbody>
+						
+								<tr class="testcase-group">
+									<td>test_deduce_matches_reference</td>
+									<td><span class="status status-error">ERROR</span></td>
+									<td>0</td>
+									<td>0</td>
+									<td>43ms</td>
+									<td class="report-column">
+										<pre>
+Godot Runtime Error !
+  &#39;Invalid access to property or key &#39;name&#39; on a base object of type &#39;Dictionary&#39;.&#39;
+	at &#39;run&#39; in res://core/deduce/deduce_simlab.gd:170
+	at &#39;_run_case&#39; in res://test/test_deduce_simlab.gd:109
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:118
+Godot Runtime Error !
+  &#39;Invalid call. Nonexistent &#39;int&#39; constructor.&#39;
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:66
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:124
+Godot Runtime Error !
+  &#39;Invalid call. Nonexistent &#39;int&#39; constructor.&#39;
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:66
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:145
+Godot Runtime Error !
+  &#39;Invalid access to property or key &#39;name&#39; on a base object of type &#39;Dictionary&#39;.&#39;
+	at &#39;run&#39; in res://core/deduce/deduce_simlab.gd:170
+	at &#39;_run_case&#39; in res://test/test_deduce_simlab.gd:109
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:118
+Godot Runtime Error !
+  &#39;Invalid call. Nonexistent &#39;int&#39; constructor.&#39;
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:66
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:124
+Godot Runtime Error !
+  &#39;Invalid call. Nonexistent &#39;int&#39; constructor.&#39;
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:66
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:145
+Godot Runtime Error !
+  &#39;Invalid access to property or key &#39;name&#39; on a base object of type &#39;Dictionary&#39;.&#39;
+	at &#39;run&#39; in res://core/deduce/deduce_simlab.gd:170
+	at &#39;_run_case&#39; in res://test/test_deduce_simlab.gd:109
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:118
+Godot Runtime Error !
+  &#39;Invalid call. Nonexistent &#39;int&#39; constructor.&#39;
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:66
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:124
+Godot Runtime Error !
+  &#39;Invalid call. Nonexistent &#39;int&#39; constructor.&#39;
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:66
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:145
+Godot Runtime Error !
+  &#39;Invalid access to property or key &#39;name&#39; on a base object of type &#39;Dictionary&#39;.&#39;
+	at &#39;run&#39; in res://core/deduce/deduce_simlab.gd:170
+	at &#39;_run_case&#39; in res://test/test_deduce_simlab.gd:109
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:118
+Godot Runtime Error !
+  &#39;Invalid call. Nonexistent &#39;int&#39; constructor.&#39;
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:66
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:124
+Godot Runtime Error !
+  &#39;Invalid call. Nonexistent &#39;int&#39; constructor.&#39;
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:66
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:145
+Godot Runtime Error !
+  &#39;Invalid access to property or key &#39;name&#39; on a base object of type &#39;Dictionary&#39;.&#39;
+	at &#39;run&#39; in res://core/deduce/deduce_simlab.gd:170
+	at &#39;_run_case&#39; in res://test/test_deduce_simlab.gd:109
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:118
+Godot Runtime Error !
+  &#39;Invalid call. Nonexistent &#39;int&#39; constructor.&#39;
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:66
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:124
+Godot Runtime Error !
+  &#39;Invalid call. Nonexistent &#39;int&#39; constructor.&#39;
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:66
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:145
+Godot Runtime Error !
+  &#39;Invalid access to property or key &#39;name&#39; on a base object of type &#39;Dictionary&#39;.&#39;
+	at &#39;run&#39; in res://core/deduce/deduce_simlab.gd:170
+	at &#39;_run_case&#39; in res://test/test_deduce_simlab.gd:109
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:118
+Godot Runtime Error !
+  &#39;Invalid call. Nonexistent &#39;int&#39; constructor.&#39;
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:66
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:124
+Godot Runtime Error !
+  &#39;Invalid call. Nonexistent &#39;int&#39; constructor.&#39;
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:66
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:145
+第 1 个场景: 模拟器返回空字典
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:119
+第 1 个场景 name: 期望 流血破甲·玄铁刃, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:122
+第 1 个场景 outcome: 期望 成器, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:123
+第 1 个场景 tierName: 期望 珍, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:125
+第 1 个场景 yuan: 期望 0.66, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:126
+第 1 个场景 conflict: 期望 0.0, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:127
+第 1 个场景 entropy: 期望 0.3621, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:128
+第 1 个场景 purity: 期望 0.0, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:129
+第 1 个场景 wuxing.size: 期望 5, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:130
+第 1 个场景 qizhi.size: 期望 8, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:131
+第 1 个场景 dom: 期望 金, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:132
+第 1 个场景 domQizhi: 期望 坎, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:133
+第 1 个场景 cai.size: 期望 3, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:134
+第 1 个场景 liuqi.size: 期望 6, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:135
+第 1 个场景 qiqing.size: 期望 7, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:136
+第 1 个场景 state: 期望 solid, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:137
+第 1 个场景 sheng: 期望 0.0, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:138
+第 1 个场景 pExact: 期望 0.9999, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:141
+第 1 个场景 affixes: 期望 [&quot;gangqi&quot;, &quot;liekong&quot;, &quot;liuxue&quot;, &quot;pojia&quot;], 实际 []
+	at &#39;_assert_ids_equal&#39; in res://test/test_deduce_simlab.gd:100
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:142
+第 1 个场景 suxing: 期望 [&quot;hantie&quot;], 实际 []
+	at &#39;_assert_ids_equal&#39; in res://test/test_deduce_simlab.gd:100
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:143
+第 1 个场景 slots.size: 期望 55, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:144
+第 1 个场景 signature: 期望 成器|4|gangqi,liekong,liuxue,pojia|hantie, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:146
+第 1 个场景 steps_count: 期望 1, 实际 0
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:68
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:148
+第 2 个场景: 模拟器返回空字典
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:119
+第 2 个场景 name: 期望 破甲裂空·赤铜刃, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:122
+第 2 个场景 outcome: 期望 成器, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:123
+第 2 个场景 tierName: 期望 良, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:125
+第 2 个场景 yuan: 期望 0.55, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:126
+第 2 个场景 conflict: 期望 0.0, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:127
+第 2 个场景 entropy: 期望 0.4111, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:128
+第 2 个场景 purity: 期望 0.0, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:129
+第 2 个场景 wuxing.size: 期望 5, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:130
+第 2 个场景 qizhi.size: 期望 8, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:131
+第 2 个场景 dom: 期望 金, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:132
+第 2 个场景 domQizhi: 期望 兑, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:133
+第 2 个场景 cai.size: 期望 3, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:134
+第 2 个场景 liuqi.size: 期望 6, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:135
+第 2 个场景 qiqing.size: 期望 7, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:136
+第 2 个场景 state: 期望 solid, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:137
+第 2 个场景 sheng: 期望 0.0, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:138
+第 2 个场景 pExact: 期望 0.9999, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:141
+第 2 个场景 affixes: 期望 [&quot;liekong&quot;, &quot;pojia&quot;], 实际 []
+	at &#39;_assert_ids_equal&#39; in res://test/test_deduce_simlab.gd:100
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:142
+第 2 个场景 suxing: 期望 [&quot;daore&quot;], 实际 []
+	at &#39;_assert_ids_equal&#39; in res://test/test_deduce_simlab.gd:100
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:143
+第 2 个场景 slots.size: 期望 55, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:144
+第 2 个场景 signature: 期望 成器|3|liekong,pojia|daore, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:146
+第 2 个场景 steps_count: 期望 1, 实际 0
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:68
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:148
+第 3 个场景: 模拟器返回空字典
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:119
+第 3 个场景 name: 期望 破甲裂空·玄铁刃, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:122
+第 3 个场景 outcome: 期望 成器, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:123
+第 3 个场景 tierName: 期望 良, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:125
+第 3 个场景 yuan: 期望 0.5859, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:126
+第 3 个场景 conflict: 期望 0.3901, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:127
+第 3 个场景 entropy: 期望 0.6501, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:128
+第 3 个场景 purity: 期望 0.0351, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:129
+第 3 个场景 wuxing.size: 期望 5, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:130
+第 3 个场景 qizhi.size: 期望 8, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:131
+第 3 个场景 dom: 期望 金, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:132
+第 3 个场景 domQizhi: 期望 坎, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:133
+第 3 个场景 cai.size: 期望 3, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:134
+第 3 个场景 liuqi.size: 期望 6, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:135
+第 3 个场景 qiqing.size: 期望 7, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:136
+第 3 个场景 state: 期望 solid, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:137
+第 3 个场景 sheng: 期望 0.0827, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:138
+第 3 个场景 pExact: 期望 0.9999, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:141
+第 3 个场景 affixes: 期望 [&quot;liekong&quot;, &quot;pojia&quot;], 实际 []
+	at &#39;_assert_ids_equal&#39; in res://test/test_deduce_simlab.gd:100
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:142
+第 3 个场景 suxing: 期望 [&quot;hantie&quot;], 实际 []
+	at &#39;_assert_ids_equal&#39; in res://test/test_deduce_simlab.gd:100
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:143
+第 3 个场景 slots.size: 期望 55, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:144
+第 3 个场景 signature: 期望 成器|3|liekong,pojia|hantie, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:146
+第 3 个场景 steps_count: 期望 2, 实际 0
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:68
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:148
+第 4 个场景: 模拟器返回空字典
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:119
+第 4 个场景 name: 期望 废料·玄铁, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:122
+第 4 个场景 outcome: 期望 炸炉, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:123
+第 4 个场景 tierName: 期望 废, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:125
+第 4 个场景 yuan: 期望 0.0, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:126
+第 4 个场景 conflict: 期望 1.2188, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:127
+第 4 个场景 entropy: 期望 0.7758, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:128
+第 4 个场景 purity: 期望 0.0237, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:129
+第 4 个场景 wuxing.size: 期望 5, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:130
+第 4 个场景 qizhi.size: 期望 8, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:131
+第 4 个场景 dom: 期望 火, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:132
+第 4 个场景 domQizhi: 期望 坤, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:133
+第 4 个场景 cai.size: 期望 3, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:134
+第 4 个场景 liuqi.size: 期望 6, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:135
+第 4 个场景 qiqing.size: 期望 7, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:136
+第 4 个场景 state: 期望 solid, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:137
+第 4 个场景 sheng: 期望 0.0873, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:138
+第 4 个场景 deviation: 期望 最后关头气机散了 —— 天意, 实际 null
+	at &#39;_assert_nullable_str_field&#39; in res://test/test_deduce_simlab.gd:81
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:139
+第 4 个场景 pExact: 期望 0.5152, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:141
+第 4 个场景 affixes: 期望 [&quot;bengjie&quot;, &quot;fanshi&quot;], 实际 []
+	at &#39;_assert_ids_equal&#39; in res://test/test_deduce_simlab.gd:100
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:142
+第 4 个场景 slots.size: 期望 55, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:144
+第 4 个场景 signature: 期望 炸炉|0|bengjie,fanshi|, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:146
+第 4 个场景 steps_count: 期望 2, 实际 0
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:68
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:148
+第 5 个场景: 模拟器返回空字典
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:119
+第 5 个场景 name: 期望 燃烧穿透·赤铜刃, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:122
+第 5 个场景 outcome: 期望 成器, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:123
+第 5 个场景 tierName: 期望 常, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:125
+第 5 个场景 yuan: 期望 0.484, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:126
+第 5 个场景 conflict: 期望 0.7604, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:127
+第 5 个场景 entropy: 期望 0.8332, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:128
+第 5 个场景 purity: 期望 0.0535, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:129
+第 5 个场景 wuxing.size: 期望 5, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:130
+第 5 个场景 qizhi.size: 期望 8, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:131
+第 5 个场景 dom: 期望 金, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:132
+第 5 个场景 domQizhi: 期望 坤, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:133
+第 5 个场景 cai.size: 期望 3, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:134
+第 5 个场景 liuqi.size: 期望 6, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:135
+第 5 个场景 qiqing.size: 期望 7, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:136
+第 5 个场景 state: 期望 solid, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:137
+第 5 个场景 sheng: 期望 0.8218, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:138
+第 5 个场景 pExact: 期望 0.9757, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:141
+第 5 个场景 affixes: 期望 [&quot;chuanto&quot;, &quot;gandian&quot;, &quot;gongsheng&quot;, &quot;ranshao&quot;, &quot;yinixue&quot;, &quot;yinlei&quot;], 实际 []
+	at &#39;_assert_ids_equal&#39; in res://test/test_deduce_simlab.gd:100
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:142
+第 5 个场景 suxing: 期望 [&quot;daore&quot;], 实际 []
+	at &#39;_assert_ids_equal&#39; in res://test/test_deduce_simlab.gd:100
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:143
+第 5 个场景 slots.size: 期望 55, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:144
+第 5 个场景 signature: 期望 成器|2|chuanto,gandian,gongsheng,ranshao,yinixue,yinlei|daore, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:146
+第 5 个场景 steps_count: 期望 3, 实际 0
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:68
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:148
+第 6 个场景: 模拟器返回空字典
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:119
+第 6 个场景 name: 期望 废料·玄铁, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:122
+第 6 个场景 outcome: 期望 炸炉, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:123
+第 6 个场景 tierName: 期望 废, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:125
+第 6 个场景 yuan: 期望 0.0, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:126
+第 6 个场景 conflict: 期望 1.5661, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:127
+第 6 个场景 entropy: 期望 0.6314, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:128
+第 6 个场景 purity: 期望 0.096, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:129
+第 6 个场景 wuxing.size: 期望 5, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:130
+第 6 个场景 qizhi.size: 期望 8, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:131
+第 6 个场景 dom: 期望 金, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:132
+第 6 个场景 domQizhi: 期望 坎, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:133
+第 6 个场景 cai.size: 期望 3, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:134
+第 6 个场景 liuqi.size: 期望 6, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:135
+第 6 个场景 qiqing.size: 期望 7, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:136
+第 6 个场景 state: 期望 solid, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:137
+第 6 个场景 sheng: 期望 1.2365, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:138
+第 6 个场景 pExact: 期望 0.9993, 实际 &lt;null&gt;
+	at &#39;_assert_near_field&#39; in res://test/test_deduce_simlab.gd:53
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:141
+第 6 个场景 slots.size: 期望 55, 实际 0
+	at &#39;_assert_near_array&#39; in res://test/test_deduce_simlab.gd:58
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:144
+第 6 个场景 signature: 期望 炸炉|0||, 实际 &lt;null&gt;
+	at &#39;_assert_str_field&#39; in res://test/test_deduce_simlab.gd:73
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:146
+第 6 个场景 steps_count: 期望 4, 实际 0
+	at &#39;_assert_int_field&#39; in res://test/test_deduce_simlab.gd:68
+	at &#39;test_deduce_matches_reference&#39; in res://test/test_deduce_simlab.gd:148
+
+										</pre>
+									</td>
+								</tr>
+
+					</tbody>
+				</table>
+			</div>
+			<div id="report_area" class="grid-item tab">
+				<h4>Failure Report</h4>
+				<div class="report-column"></div>
+			</div>
+		</div>
+	</main>
+
+	<footer>
+		<p>Generated by <a href="https://github.com/MikeSchulze/gdUnit4">GdUnit4</a> at 2026-12-12 16:20:37</p>
+		<div class="status-legend">
+			<span class="status-legend-item">
+				<span class="status-box status-skipped"></span> Skipped
+			</span>
+			<span class="status-legend-item">
+				<span class="status-box status-passed"></span> Passed
+			</span>
+			<span class="status-legend-item">
+				<span class="status-box status-flaky"></span> Flaky
+			</span>
+			<span class="status-legend-item">
+				<span class="status-box status-warning"></span> Warning
+			</span>
+			<span class="status-legend-item">
+				<span class="status-box status-failed"></span> Failed
+			</span>
+			<span class="status-legend-item">
+				<span class="status-box status-error"></span> Error
+			</span>
+		</div>
+	</footer>
+</body>
+
+<script>
+	function groupTableRows() {
+		const table = document.getElementById('report-table');
+		const rows = table.querySelectorAll('tbody tr');
+
+		let previousTestCase = '';
+		let groupStartIndex = 0;
+		let groupColorToggle = true; // Toggle between two colors
+
+		rows.forEach((row, index) => {
+			const testCaseName = row.cells[0].textContent.trim();
+
+			if (testCaseName !== previousTestCase) {
+				// Close the previous group
+				if (index > 0 && groupStartIndex !== index - 1) {
+					// Apply background color to the group
+					const groupClass = groupColorToggle ? 'group-bg-1' : 'group-bg-2';
+					for (let i = groupStartIndex; i <= index - 1; i++) {
+						rows[i].classList.add(groupClass);
+					}
+
+					// Toggle background color for the next group
+					groupColorToggle = !groupColorToggle;
+				}
+
+				// Start a new group
+				groupStartIndex = index;
+			}
+
+			previousTestCase = testCaseName;
+		});
+
+		// Handle the last group
+		if (groupStartIndex !== rows.length - 1) {
+			// Apply background color to the last group
+			const groupClass = groupColorToggle ? 'group-bg-1' : 'group-bg-2';
+			for (let i = groupStartIndex; i < rows.length; i++) {
+				rows[i].classList.add(groupClass);
+			}
+		}
+	}
+
+	// Call the function to group table rows after the DOM loads
+	document.addEventListener('DOMContentLoaded', groupTableRows);
+</script>
+
+</html>

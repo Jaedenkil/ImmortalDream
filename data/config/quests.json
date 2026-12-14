@@ -1,0 +1,15 @@
+{
+  "quests": [
+    {
+      "ID": "q_rice",
+      "TITLE": "初试灵田",
+      "DESC": "收集 5 份灵米交给老修士",
+      "ITEM": "rice",
+      "COUNT": 5,
+      "REWARD": {
+        "falu": 1
+      },
+      "DIALOGUE": "res://data/dialogue/lao_xiu_shi.dialogue"
+    }
+  ]
+}

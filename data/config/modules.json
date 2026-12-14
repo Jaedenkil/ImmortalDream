@@ -1,0 +1,151 @@
+{
+  "terrain": {
+    "driver": "res://modules/terrain/mountain_terrain.gd",
+    "node_type": "Node3D",
+    "name": "MountainTerrain",
+    "requires": [],
+    "provides": [
+      "terrain"
+    ],
+    "rebuild_keys": [
+      "seed",
+      "cells",
+      "amplitude",
+      "noise_freq",
+      "octaves",
+      "farm_center",
+      "farm_flat_radius",
+      "farm_blend_radius",
+      "pond_center",
+      "pond_radius",
+      "pond_depth",
+      "water_level"
+    ]
+  },
+  "water": {
+    "driver": "res://modules/terrain/water_body.gd",
+    "node_type": "Node3D",
+    "name": "Water",
+    "requires": [
+      "terrain"
+    ],
+    "provides": [
+      "water"
+    ],
+    "rebuild_keys": []
+  },
+  "vegetation": {
+    "driver": "res://modules/terrain/grass_field.gd",
+    "node_type": "Node3D",
+    "name": "Vegetation",
+    "requires": [
+      "terrain"
+    ],
+    "provides": [],
+    "rebuild_keys": [
+      "count",
+      "blade_height",
+      "tree_count"
+    ]
+  },
+  "quest": {
+    "driver": "res://modules/quest/quest_module.gd",
+    "node_type": "Node3D",
+    "name": "Quest",
+    "requires": [],
+    "provides": [],
+    "rebuild_keys": [
+      "npc_pos",
+      "table_path",
+      "interact_range"
+    ]
+  },
+  "player": {
+    "driver": "res://modules/player/player.gd",
+    "node_type": "CharacterBody3D",
+    "name": "Player",
+    "position": [
+      0.0,
+      73.0,
+      12.0
+    ],
+    "requires": [],
+    "provides": [],
+    "rebuild_keys": []
+  },
+  "camera": {
+    "driver": "res://modules/player/player_camera.gd",
+    "node_type": "Camera3D",
+    "name": "PlayerCamera",
+    "requires": [
+      "player"
+    ],
+    "provides": [],
+    "rebuild_keys": [],
+    "target": "player"
+  },
+  "buildings": {
+    "driver": "res://modules/building/building_builder.gd",
+    "node_type": "Node3D",
+    "name": "Buildings",
+    "requires": [],
+    "provides": [],
+    "rebuild_keys": [
+      "table"
+    ]
+  },
+  "farm": {
+    "driver": "res://modules/farm/farm_field.gd",
+    "node_type": "Node3D",
+    "name": "Farm",
+    "requires": [
+      "terrain"
+    ],
+    "provides": [],
+    "rebuild_keys": [
+      "grid_n",
+      "plot_size",
+      "plot_gap",
+      "plot_thick",
+      "field_center",
+      "default_crop",
+      "crop_table"
+    ]
+  },
+  "skin": {
+    "driver": "res://modules/world/skin_driver.gd",
+    "node_type": "Node",
+    "name": "SkinDriver",
+    "requires": [
+      "terrain",
+      "water",
+      "vegetation"
+    ],
+    "provides": [],
+    "rebuild_keys": []
+  },
+  "dialogue": {
+    "driver": "res://modules/dialogue/dialogue_module.gd",
+    "node_type": "Node",
+    "name": "Dialogue",
+    "requires": [],
+    "provides": [],
+    "rebuild_keys": []
+  },
+  "inventory": {
+    "driver": "res://modules/inventory/inventory_module.gd",
+    "node_type": "Node",
+    "name": "Inventory",
+    "requires": [],
+    "provides": [],
+    "rebuild_keys": []
+  },
+  "deduce": {
+    "driver": "res://core/deduce/deduce_engine_simlab.gd",
+    "node_type": "Node",
+    "name": "DeduceEngineSimlab",
+    "requires": [],
+    "provides": [],
+    "rebuild_keys": []
+  }
+}

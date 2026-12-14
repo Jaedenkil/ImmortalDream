@@ -1,0 +1,23 @@
+{
+  "id": "xu_yuan",
+  "label": "虚渊",
+  "env": {
+    "sky_top": "#1F141F",
+    "sky_horizon": "#5C4D57",
+    "ground_horizon": "#4D3D4D",
+    "fog_color": "#1F141F",
+    "fog_density": 0.02,
+    "ambient": 0.22,
+    "sun_energy": 0.35,
+    "sun_color": "#9E93B8",
+    "sun_frozen": true
+  },
+  "terrain_tint": [0.55, 0.42, 0.62],
+  "grass_tint": [0.45, 0.38, 0.6],
+  "tree_tint": [0.5, 0.4, 0.58],
+  "water_albedo": [0.12, 0.07, 0.18, 0.65],
+  "water_emission": [0.2, 0.05, 0.25, 1.0],
+  "water_emission_energy": 0.6,
+  "ghosts_visible": true,
+  "pausable": false
+}
